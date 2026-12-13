@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}การจองของฉัน — Demo Arena{% endblock %}
+{% block appbar_left %}<a class="icon-btn back-btn" href="/" aria-label="กลับ">{{ icon('back') }}</a>{% endblock %}
+{% block heading %}การจองของฉัน{% endblock %}
+{% block appbar_right %}<button class="icon-btn" onclick="load()" aria-label="รีเฟรช">{{ icon('refresh') }}</button>{% endblock %}
+{% block content %}
+<div class="desk-grid">
+  <div>
+    <div class="chips" id="filters">
+      <button class="chip on" data-k="active">กำลังใช้งาน</button>
+      <button class="chip" data-k="done">ผ่านไปแล้ว / ยกเลิก</button>
+      <button class="chip" data-k="all">ทั้งหมด</button>
+    </div>
+    <div class="section-title">รายการ <span class="link" id="count"></span></div>
+    <div class="list" id="list"></div>
+    <div id="empty" class="card center hidden" style="padding:2rem 1rem">
+      <div class="avatar" style="margin:0 auto .8rem;width:56px;height:56px">{{ icon('ticket') }}</div>
+      <div class="bold">ยังไม่มีการจอง</div>
+      <p class="small muted mt-1">การจองที่ทำจากเบราว์เซอร์นี้ (ทั้งหน้าเว็บและแชต) จะแสดงที่นี่</p>
+      <a class="btn mt-2" href="/#book">จองสนาม</a>
+    </div>
+  </div>
+  <aside class="sticky-col desk-only">
+    <div class="card">
+      <div class="bold mb-1">สถานะการจอง</div>
+      <div class="list small">
+        <div class="row"><span class="badge st-PENDING_PAYMENT">รอชำระเงิน</span><span class="muted">โอนและส่งสลิปภายใน 15 นาที</span></div>
+        <div class="row"><span class="badge st-SLIP_VERIFIED">รอแอดมิน</span><span class="muted">สลิปผ่าน รอยืนยัน</span></div>
+        <div class="row"><span class="badge st-CONFIRMED">ยืนยันแล้ว</span><span class="muted">พร้อมลงสนาม</span></div>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const ACTIVE = ["PENDING_PAYMENT", "SLIP_VERIFIED", "CONFIRMED"];
+let items = [], mode = "active";
+const today = new Date().toLocaleDateString("sv-SE", {timeZone: "Asia/Bangkok"});
+function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+async function load() {
+  items = (await (await fetch(`/api/my-bookings?user=${window.UID}`)).json()).items;
+  render();
+}
+function render() {
+  const rows = items.filter(b => mode === "all" ? true :
+    mode === "active" ? ACTIVE.includes(b.status) && b.date >= today
+                      : !(ACTIVE.includes(b.status) && b.date >= today));
+  document.getElementById("count").textContent = rows.length + " รายการ";
+  document.getElementById("empty").classList.toggle("hidden", rows.length > 0);
+  document.getElementById("list").innerHTML = rows.map(b => `
+    <a class="lrow bar bar-${b.status}" href="/pay/${b.id}">
+      <div class="lic">${b.field_name.replace("สนาม ", "")}</div>
+      <div class="grow"><div class="lt">${esc(b.field_name)} · ${b.slot_short}</div>
+        <div class="ls">${b.date_short} · ${b.id}</div></div>
+      <div class="lr"><div class="amt">${b.amount.toLocaleString()} ฿</div>
+        <span class="badge st-${b.status}">${b.status_th}</span></div>
+    </a>`).join("");
+}
+document.getElementById("filters").addEventListener("click", (e) => {
+  const c = e.target.closest(".chip"); if (!c) return;
+  document.querySelectorAll("#filters .chip").forEach(x => x.classList.toggle("on", x === c));
+  mode = c.dataset.k; render();
+});
+load();
+</script>
+{% endblock %}

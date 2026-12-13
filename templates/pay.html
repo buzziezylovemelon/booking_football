@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}ชำระเงิน {{ b.id }} — Demo Arena{% endblock %}
+{% block appbar_left %}<a class="icon-btn back-btn" href="/my" aria-label="กลับ">{{ icon('back') }}</a>{% endblock %}
+{% block heading %}{{ 'ชำระเงิน' if b.status == 'PENDING_PAYMENT' else 'รายละเอียดการจอง' }}{% endblock %}
+{% block appbar_right %}<a class="icon-btn" href="/chat" aria-label="แชต">{{ icon('chat') }}</a>{% endblock %}
+{% block content %}
+{% set st = b.status %}
+{% set s2 = 'done' if st in ('SLIP_VERIFIED', 'CONFIRMED') else ('cur' if st == 'PENDING_PAYMENT' else 'bad') %}
+{% set s3 = 'done' if st == 'CONFIRMED' else ('cur' if st == 'SLIP_VERIFIED' else ('bad' if st in ('REJECTED', 'CANCELLED') else '')) %}
+<div class="desk-grid wide-r">
+  <div>
+    <div class="stepper">
+      <div class="step done"><div class="dot">{{ icon('check', 'xs') }}</div>จองแล้ว</div>
+      <div class="step {{ s2 }}"><div class="dot">{% if s2 == 'done' %}{{ icon('check', 'xs') }}{% elif s2 == 'bad' %}{{ icon('x', 'xs') }}{% else %}2{% endif %}</div>ส่งสลิป</div>
+      <div class="step {{ s3 }}"><div class="dot">{% if s3 == 'done' %}{{ icon('check', 'xs') }}{% elif s3 == 'bad' %}{{ icon('x', 'xs') }}{% else %}3{% endif %}</div>แอดมินยืนยัน</div>
+    </div>
+
+    <div class="pcard {{ 'dark' if st in ('EXPIRED', 'REJECTED', 'CANCELLED') }}" style="flex:none">
+      <div class="top">
+        <div class="eyebrow">{{ b.id }} <span class="badge" style="background:rgba(255,255,255,.22);color:#fff">{{ b.status_th }}</span></div>
+        <div class="big">{{ b.field_name }} · {{ b.slot_short }} น.</div>
+        <div class="mono" style="letter-spacing:.5px;font-size:.88rem">{{ b.date_th }} · คุณ{{ b.customer_name }}</div>
+      </div>
+      <div class="bottom">
+        <div><div class="k">ยอดชำระ</div><div class="v">{{ money(b.amount) }} บาท</div></div>
+        <div style="text-align:right"><div class="k">ระยะเวลา</div><div class="v">{{ b.end_hour - b.start_hour }} ชั่วโมง</div></div>
+      </div>
+    </div>
+
+    {% if st == 'PENDING_PAYMENT' %}
+      <div class="amount-box mt-2">
+        <div class="label" style="margin:0">ยอดที่ต้องโอน</div>
+        <div class="v">{{ money(b.amount) }}<small> บาท</small></div>
+        <div class="pill-timer">{{ icon('hourglass', 'xs') }} เหลือเวลา <span id="left">--:--</span> นาที</div>
+      </div>
+
+      <div class="section-title">1. สแกนจ่ายด้วยแอปธนาคาร</div>
+      <div class="card qr-card">
+        <img src="/pay/{{ b.id }}/promptpay.png" alt="QR พร้อมเพย์">
+        <div class="bold small mt-1">พร้อมเพย์ {{ promptpay_id }}</div>
+        <div class="tiny muted">{{ receiver_name }} · {{ receiver_account }} (บัญชีสมมติ)</div>
+      </div>
+
+      <div class="section-title">2. อัปโหลดสลิป</div>
+      <div class="card tight mb-1">
+        <div class="row between"><span class="bold small">{{ icon('spark', 'xs') }} สลิปทดสอบ</span><span class="tiny muted">โหมด Demo · ไม่ต้องโอนจริง</span></div>
+        <p class="tiny muted" style="margin:.2rem 0 .55rem">แตะเพื่อใส่สลิปตัวอย่างลงช่องอัปโหลด แล้วกด “ส่งสลิป”</p>
+        <div class="chips" style="flex-wrap:wrap;overflow:visible;margin:0;padding:0">
+          {% for k, label in kinds.items() %}
+          <button type="button" class="chip" data-kind="{{ k }}">{{ label }}</button>
+          {% endfor %}
+        </div>
+      </div>
+      <form method="post" action="/pay/{{ b.id }}/slip" enctype="multipart/form-data" id="slipForm">
+        <label class="drop" id="drop">
+          <input type="file" name="file" accept="image/*" id="file" required>
+          <span id="dropEmpty">{{ icon('upload', 'lg') }}<br><span class="bold">แตะเพื่อเลือกรูปสลิป</span><br>
+            <span class="tiny muted">รองรับสลิปจากแอปธนาคารจริง และสลิปทดสอบ</span></span>
+          <img class="preview hidden" id="preview" alt="">
+        </label>
+        <button class="btn block lg mt-2" id="sendBtn" disabled>ส่งสลิปให้ระบบตรวจ</button>
+      </form>
+    {% elif st == 'SLIP_VERIFIED' %}
+      <div class="note info mt-2">{{ icon('clock', 'sm') }}<div><b>สลิปผ่านการตรวจแล้ว</b><br>รอแอดมินยืนยันการจอง หน้านี้จะอัปเดตเอง และจะแจ้งในแชตด้วย</div></div>
+    {% elif st == 'CONFIRMED' %}
+      <div class="note ok mt-2">{{ icon('check', 'sm') }}<div><b>ยืนยันการจองแล้ว เจอกันที่สนาม!</b><br>มาก่อนเวลา 10–15 นาที แจ้งรหัส {{ b.id }} ที่เคาน์เตอร์ และใส่รองเท้าปุ่มยาง AG/TF</div></div>
+    {% elif st == 'EXPIRED' %}
+      <div class="note bad mt-2">{{ icon('hourglass', 'sm') }}<div><b>หมดเวลาชำระเงิน</b><br>คิวถูกปลดให้คนอื่นแล้ว</div></div>
+      <a class="btn block mt-2" href="/#book">จองใหม่</a>
+    {% else %}
+      <div class="note bad mt-2">{{ icon('x', 'sm') }}<div><b>{{ b.status_th }}</b>{% if b.admin_note %}<br>{{ b.admin_note }}{% endif %}</div></div>
+    {% endif %}
+  </div>
+
+  <aside class="sticky-col">
+    {% if last_check %}
+    {% set r = last_check.result_obj %}
+    <div class="section-title" id="result" style="scroll-margin-top:70px">ผลตรวจสลิปล่าสุด <span class="link">ส่งแล้ว {{ attempts }} ครั้ง</span></div>
+    <div class="card">
+      <div class="note {{ 'ok' if last_check.ok else 'bad' }}">{{ icon('check' if last_check.ok else 'alert', 'sm') }}<span>{{ last_check.summary }}</span></div>
+      {% if r %}
+      <ul class="checks">
+        {% for c in r.checks %}
+        <li class="{{ 'ok' if c.ok else 'no' }}"><span class="ci">{{ icon('check' if c.ok else 'x') }}</span>
+          <span>{{ c.label }}{% if c.detail %}<span class="d">{{ c.detail }}</span>{% endif %}</span></li>
+        {% endfor %}
+      </ul>
+      {% for w in r.warnings %}<div class="note warn small mt-1">{{ icon('alert', 'sm') }}<span>{{ w }}</span></div>{% endfor %}
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="section-title">รายละเอียด</div>
+    <div class="card">
+      <dl class="kv">
+        <dt>ผู้จอง</dt><dd>{{ b.customer_name }}</dd>
+        {% if b.phone %}<dt>เบอร์โทร</dt><dd>{{ b.phone }}</dd>{% endif %}
+        <dt>สนาม</dt><dd>{{ b.field_name }} ({{ b.field_kind }})</dd>
+        <dt>วันที่</dt><dd>{{ b.date_th }}</dd>
+        <dt>เวลา</dt><dd>{{ b.slot }}</dd>
+        <dt>รหัสการจอง</dt><dd>{{ b.id }}</dd>
+      </dl>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const status0 = {{ b.status | tojson }};
+const expires = {{ b.expires_at | tojson }};
+const left = document.getElementById("left");
+if (left && expires) {
+  const end = new Date(expires).getTime();
+  const tick = () => {
+    const s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+    left.textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    if (s === 0) setTimeout(() => location.reload(), 1500);
+  };
+  tick(); setInterval(tick, 1000);
+}
+const file = document.getElementById("file");
+function showPreview(f) {
+  const img = document.getElementById("preview");
+  img.src = URL.createObjectURL(f); img.classList.remove("hidden");
+  document.getElementById("dropEmpty").classList.add("hidden");
+  document.getElementById("sendBtn").disabled = false;
+}
+if (file) {
+  file.addEventListener("change", () => file.files[0] && showPreview(file.files[0]));
+  document.querySelectorAll("[data-kind]").forEach(btn => btn.addEventListener("click", async () => {
+    document.querySelectorAll("[data-kind]").forEach(x => x.classList.toggle("on", x === btn));
+    const blob = await (await fetch(`/pay/{{ b.id }}/test-slip/${btn.dataset.kind}`)).blob();
+    const f = new File([blob], `slip_${btn.dataset.kind}.png`, {type: "image/png"});
+    const dt = new DataTransfer(); dt.items.add(f); file.files = dt.files;
+    showPreview(f);
+    if (matchMedia("(max-width: 959px)").matches) document.getElementById("drop").scrollIntoView({behavior: "smooth", block: "center"});
+  }));
+  document.getElementById("slipForm").addEventListener("submit", () => {
+    const b = document.getElementById("sendBtn"); b.disabled = true; b.textContent = "กำลังตรวจสลิป...";
+  });
+}
+if (["PENDING_PAYMENT", "SLIP_VERIFIED"].includes(status0)) {
+  setInterval(async () => {
+    const j = await (await fetch("/api/bookings/{{ b.id }}")).json();
+    if (j.status !== status0) location.reload();
+  }, 5000);
+}
+if (location.hash === "#result") document.getElementById("result")?.scrollIntoView({behavior: "smooth"});
+</script>
+{% endblock %}

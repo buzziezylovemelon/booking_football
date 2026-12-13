@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}แชต — Demo Arena{% endblock %}
+{% block body_class %}chat-body{% endblock %}
+{% block shell %}
+<div class="chat-page">
+  <div class="appbar-wrap">
+    <header class="appbar">
+      <a class="icon-btn back-btn" href="/" aria-label="กลับ">{{ icon('back') }}</a>
+      <div class="title">แอดมิน Demo Arena
+        <small>{{ ('ออนไลน์ · AI ' ~ model) if ai_on else 'ออนไลน์ · ตอบอัตโนมัติ' }}</small></div>
+      <button class="icon-btn" id="reset" aria-label="เริ่มใหม่" title="เริ่มคุยใหม่">{{ icon('refresh') }}</button>
+    </header>
+  </div>
+  <div class="chat-log" id="log"></div>
+  <div class="composer-wrap">
+    <div class="quick-wrap">
+      <div class="chips" id="quick" style="margin:0 0 .45rem;padding:0 .2rem .2rem">
+        <button class="chip">พรุ่งนี้มีสนามไหนว่างบ้าง</button>
+        <button class="chip">เสาร์นี้หลัง 2 ทุ่ม ว่างติดกัน 2 ชั่วโมงไหม</button>
+        <button class="chip">ราคาเท่าไหร่</button>
+        <button class="chip">ห้ามใส่ปุ่มเหล็กใช่ไหม</button>
+        <button class="chip">ตอนนี้สนาม 1 มีคนเล่นไหม</button>
+        <button class="chip">สถานะการจอง</button>
+      </div>
+    </div>
+    <form class="composer" id="form">
+      <input id="msg" autocomplete="off" placeholder="พิมพ์ข้อความ..." maxlength="500" enterkeyhint="send">
+      <button class="send-btn" aria-label="ส่งข้อความ">{{ icon('send', 'sm') }}</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block tabbar %}{% endblock %}
+{% block scripts %}
+<script>
+const log = document.getElementById("log");
+const user = window.UID;
+const BOT_ICON = `{{ icon('spark') }}`;
+function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+function linkify(s) {
+  return esc(s).replace(/(https?:\/\/[^\s]+|\/pay\/BK-[\w-]+)/g, '<a href="$1">$1</a>');
+}
+function scroll() { log.scrollTop = log.scrollHeight; }
+
+function add(m, who = "bot") {
+  const b = document.createElement("div");
+  b.className = "bubble " + who;
+  if (m.type === "text") b.innerHTML = linkify(m.text);
+  else if (m.type === "image") b.innerHTML = `${esc(m.caption || "")}<img src="${m.path}" alt="">`;
+  else if (m.type === "link") b.innerHTML = `${esc(m.text)}<br><a class="btn sm" href="${m.path}">${esc(m.label)} →</a>`;
+  if (who === "bot") {
+    const row = document.createElement("div");
+    row.className = "bot-row";
+    row.innerHTML = `<span class="bot-ava">${BOT_ICON}</span>`;
+    row.appendChild(b);
+    log.appendChild(row);
+  } else log.appendChild(b);
+  b.querySelector("img")?.addEventListener("load", scroll);
+  scroll();
+}
+
+async function send(text) {
+  add({type: "text", text}, "me");
+  const t = document.createElement("div");
+  t.className = "bot-row"; t.innerHTML = `<span class="bot-ava">${BOT_ICON}</span><div class="bubble bot typing"><span></span><span></span><span></span></div>`;
+  log.appendChild(t); scroll();
+  try {
+    const r = await fetch("/api/chat", {method: "POST", headers: {"Content-Type": "application/json"},
+                                        body: JSON.stringify({user, message: text})});
+    const j = await r.json();
+    t.remove();
+    j.messages.forEach(m => add(m));
+  } catch (e) {
+    t.remove();
+    add({type: "text", text: "ส่งข้อความไม่สำเร็จ ลองใหม่อีกครั้ง"}, "sys");
+  }
+}
+
+document.getElementById("form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const inp = document.getElementById("msg");
+  const v = inp.value.trim(); if (!v) return;
+  inp.value = ""; send(v);
+});
+document.getElementById("quick").addEventListener("click", (e) => {
+  if (e.target.classList.contains("chip")) send(e.target.textContent);
+});
+document.getElementById("reset").addEventListener("click", async () => {
+  await fetch("/api/chat/reset", {method: "POST", headers: {"Content-Type": "application/json"},
+                                  body: JSON.stringify({user, message: ""})});
+  log.innerHTML = ""; add({type: "text", text: {{ help | tojson }}});
+});
+setInterval(async () => {   // แจ้งเตือนจากระบบ เช่น แอดมินยืนยันการจอง (แทน LINE push)
+  const j = await (await fetch(`/api/chat/inbox?user=${user}`)).json();
+  j.messages.forEach(m => add(m));
+}, 4000);
+
+add({type: "text", text: {{ help | tojson }}});
+const q = {{ q | tojson }};
+if (q) send(q);
+</script>
+{% endblock %}

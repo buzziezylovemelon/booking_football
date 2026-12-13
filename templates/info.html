@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}ข้อมูลและกฎสนาม — Demo Arena{% endblock %}
+{% block appbar_left %}<a class="icon-btn back-btn" href="/" aria-label="กลับ">{{ icon('back') }}</a>{% endblock %}
+{% block heading %}ข้อมูลและกฎสนาม{% endblock %}
+{% block content %}
+<div class="desk-grid">
+  <div>
+    <div class="row" style="gap:.7rem">
+      <div class="card grow"><div class="row">{{ icon('sun') }}<span class="small muted">ก่อน 18:00</span></div>
+        <div style="font-size:1.4rem;font-weight:600" class="mt-1">{{ money(day_rate) }} <span class="small muted">฿/ชม.</span></div></div>
+      <div class="card grow"><div class="row">{{ icon('moon') }}<span class="small muted">ตั้งแต่ 18:00</span></div>
+        <div style="font-size:1.4rem;font-weight:600" class="mt-1">{{ money(night_rate) }} <span class="small muted">฿/ชม.</span></div></div>
+    </div>
+    <div class="section-title">กฎและข้อมูลทั้งหมด</div>
+    <div class="list">
+      {% for s in sections %}
+      <details class="card tight">
+        <summary class="row between" style="cursor:pointer;list-style:none">
+          <span class="row"><span class="lic" style="width:34px;height:34px;border-radius:10px;background:var(--teal-50);color:var(--teal-600);display:grid;place-items:center">{{ icon('list', 'sm') }}</span>
+          <span class="bold small">{{ s.title }}</span></span>{{ icon('right', 'sm') }}
+        </summary>
+        <p class="small mt-1" style="color:var(--ink-2)">{{ s.body }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+  <aside class="sticky-col">
+    <div class="card ai-box">
+      <div class="bold mb-1">มีคำถามเพิ่มเติม?</div>
+      <form action="/chat" method="get">
+        <textarea name="q" rows="2" placeholder="เช่น “มีที่จอดรถกี่คัน” หรือ “ยกเลิกได้ไหม”"></textarea>
+        <div class="bar"><span class="grow"></span>
+          <button class="btn ai"><span class="spark">{{ icon('spark', 'xs') }}</span> ถามบอต</button></div>
+      </form>
+    </div>
+  </aside>
+</div>
+{% endblock %}

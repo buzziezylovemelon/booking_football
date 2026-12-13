@@ -1,0 +1,35 @@
+{% extends "admin/base.html" %}
+{% block title %}กล้องสนาม{% endblock %}
+{% block heading %}กล้องสนาม{% endblock %}
+{% block content %}
+<div class="note info mb-2">{{ icon('video', 'sm') }}<span>ภาพจำลอง อัปเดตทุก 15 วินาที · พร้อมเปลี่ยนเป็นกล้องจริง + YOLOv8 นับคน (app/camera.py)</span></div>
+<div class="cam-grid">
+  {% for s in snaps %}
+  <div class="card tight">
+    <div class="row between mb-1">
+      <span class="bold">{{ s.field_name }}</span>
+      <span class="badge {{ 'st-CONFIRMED' if s.playing else 'st-EXPIRED' }}" id="bd{{ s.field_id }}">{{ ('มีคนเล่น ~' ~ s.people ~ ' คน') if s.playing else 'ว่าง' }}</span>
+    </div>
+    <img id="img{{ s.field_id }}" src="/media/camera/{{ s.image_file }}?v={{ s.version }}" alt="{{ s.field_name }}">
+    <div class="tiny muted mt-1" id="nt{{ s.field_id }}">{% if s.booking %}ทีม {{ s.booking.customer_name }} · ถึง {{ hhmm(s.booking.end_hour) }} น.{% endif %}</div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function refresh() {   // อัปเดตภาพและตัวเลขในที่เดิม ไม่โหลดหน้าใหม่
+  for (const id of [1, 2, 3, 4, 5, 6]) {
+    try {
+      const j = await (await fetch(`/api/camera/${id}`)).json();
+      document.getElementById("img" + id).src = j.image;
+      const bd = document.getElementById("bd" + id);
+      bd.textContent = j.playing ? `มีคนเล่น ~${j.people} คน` : "ว่าง";
+      bd.className = "badge " + (j.playing ? "st-CONFIRMED" : "st-EXPIRED");
+      document.getElementById("nt" + id).textContent = j.note;
+    } catch (e) {}
+  }
+}
+setInterval(refresh, 15000);
+</script>
+{% endblock %}

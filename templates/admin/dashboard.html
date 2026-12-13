@@ -1,0 +1,145 @@
+{% extends "admin/base.html" %}
+{% block title %}ภาพรวม{% endblock %}
+{% block heading %}ภาพรวมวันนี้{% endblock %}
+{% block content %}
+{% if stats.waiting_admin %}
+<a class="action-banner" href="#queue">
+  <div class="n">{{ stats.waiting_admin }}</div>
+  <div class="grow"><div class="t">รายการรอแอดมินยืนยัน</div><div class="s">สลิปผ่านการตรวจแล้ว กดตรวจและยืนยันด้านล่าง</div></div>
+  {{ icon('right') }}
+</a>
+{% else %}
+<div class="action-banner zero">
+  <div class="n">0</div>
+  <div class="grow"><div class="t">ไม่มีรายการที่ต้องทำ</div><div class="s">เมื่อลูกค้าส่งสลิปผ่านการตรวจ จะแสดงที่นี่</div></div>
+</div>
+{% endif %}
+
+<div class="stat-scroll">
+  <div class="card stat amber"><div class="si">{{ icon('hourglass', 'sm') }}</div><div class="sv">{{ stats.pending_payment }}</div><div class="sl">รอลูกค้าโอน</div></div>
+  <div class="card stat green"><div class="si">{{ icon('check', 'sm') }}</div><div class="sv">{{ stats.today_confirmed }}</div><div class="sl">ยืนยันแล้ววันนี้</div></div>
+  <div class="card stat gray"><div class="si">{{ icon('ticket', 'sm') }}</div><div class="sv">{{ money(stats.today_revenue) }}</div><div class="sl">รายได้วันนี้ (บาท)</div></div>
+  <div class="card stat red"><div class="si">{{ icon('alert', 'sm') }}</div><div class="sv">{{ stats.fraud_alerts }}</div><div class="sl">สลิปไม่ผ่าน (24 ชม.)</div></div>
+</div>
+
+<div class="desk-grid even">
+  <div id="queue" style="scroll-margin-top:80px">
+    <div class="section-title">รอแอดมินยืนยัน <span class="link">{{ queue|length }} รายการ</span></div>
+    {% if not queue %}
+      <div class="card center muted small" style="padding:1.6rem">ไม่มีรายการรอยืนยัน</div>
+    {% endif %}
+    <div class="list">
+      {% for b in queue %}
+      {% set real = b.slip_result_obj and b.slip_result_obj.mode == 'real_unverified' %}
+      <div class="card tight queue-card">
+        <a href="/admin/bookings/{{ b.id }}" class="row" style="align-items:flex-start">
+          <div class="grow">
+            <div class="who">{{ b.customer_name }}</div>
+            <div class="when">{{ b.field_name }} &middot; {{ b.date_short }} &middot; {{ b.slot_short }} น.</div>
+            <div class="tiny muted">{{ b.id }}{% if b.phone %} &middot; {{ b.phone }}{% endif %}</div>
+          </div>
+          <div style="text-align:right"><div class="bold" style="font-size:1.1rem">{{ money(b.amount) }} ฿</div>
+            {% if real %}<span class="badge bad">ต้องตรวจยอดเอง</span>
+            {% elif b.slip_result_obj and b.slip_result_obj.warnings %}<span class="badge warn">มีข้อสังเกต</span>
+            {% else %}<span class="badge st-CONFIRMED">สลิปผ่านครบ</span>{% endif %}</div>
+        </a>
+        <div class="row mt-1">
+          <a class="btn ghost sm grow" href="/admin/bookings/{{ b.id }}">{{ icon('image', 'xs') }} ดูสลิป</a>
+          <form method="post" action="/admin/bookings/{{ b.id }}/approve" class="grow">
+            <button class="btn sm block" style="background:#2f6fe4">{{ icon('check', 'xs') }} ยืนยันการจอง</button></form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div>
+    <div class="section-title">สลิปที่ไม่ผ่านล่าสุด <span class="link">ข้อมูลประกอบ ไม่ต้องดำเนินการ</span></div>
+    {% if not alerts %}<div class="card center muted small" style="padding:1.6rem">ยังไม่มีสลิปที่ไม่ผ่าน</div>{% endif %}
+    <div class="list">
+      {% for a in alerts %}
+      <a class="alert-row" href="/admin/bookings/{{ a.booking_id }}">
+        <div class="row between"><span class="at">{{ a.booking_id }}{% if a.count > 1 %}<span class="count-pill">{{ a.count }} ครั้ง</span>{% endif %}</span>
+          <span class="tiny muted">{{ a.created_at[11:16] }}</span></div>
+        <div class="as">{{ a.summary }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="section-title">ตารางสนาม <span class="link">{{ d_th }}</span></div>
+<div class="card">
+  <div class="row between wrap mb-2">
+    <div class="row">
+      <a class="icon-btn" href="?date={{ prev_d }}" aria-label="วันก่อน" style="border:1px solid var(--line)">{{ icon('back', 'sm') }}</a>
+      <form method="get"><input type="date" name="date" value="{{ d.isoformat() }}" onchange="this.form.submit()" style="width:auto;padding:.5rem .9rem"></form>
+      <a class="icon-btn" href="?date={{ next_d }}" aria-label="วันถัดไป" style="border:1px solid var(--line);transform:scaleX(-1)">{{ icon('back', 'sm') }}</a>
+    </div>
+    <div class="legend" style="margin:0">
+      <span><i style="background:#fff;border:1px solid #cfd8d5"></i>ว่าง</span>
+      <span><i style="background:#e8ecec"></i>ผ่านไปแล้ว</span>
+      <span><i style="background:var(--ok)"></i>ยืนยันแล้ว</span>
+      <span><i style="background:#2f6fe4"></i>รอแอดมิน</span>
+      <span><i style="background:#ffd98a"></i>รอโอน</span>
+    </div>
+  </div>
+  {% set by_slot = {} %}
+  {% for b in day_bookings %}{% for h in range(b.start_hour, b.end_hour) %}{% set _ = by_slot.update({(b.field_id, h): b}) %}{% endfor %}{% endfor %}
+  <div class="sched">
+    <table>
+      <colgroup><col class="c-name">{% for h in hours %}<col>{% endfor %}</colgroup>
+      <tr><th></th>{% for h in hours %}<th>{{ '%02d' % h }}</th>{% endfor %}</tr>
+      {% for fid, name, kind in fields %}
+      {% set ns = namespace(skip=0) %}
+      <tr>
+        <th class="fn">{{ name }}</th>
+        {% for h in hours %}
+          {% if ns.skip > 0 %}
+            {% set ns.skip = ns.skip - 1 %}
+          {% else %}
+            {% set b = by_slot.get((fid, h)) %}
+            {% if b %}
+              {% set span = b.end_hour - h %}
+              {% set cls = {'CONFIRMED': 'conf', 'SLIP_VERIFIED': 'ver', 'PENDING_PAYMENT': 'pend'}[b.status] %}
+              <td colspan="{{ span }}" class="{{ cls }}" title="{{ b.id }} {{ b.customer_name }} ({{ b.status_th }})"
+                  onclick="location.href='/admin/bookings/{{ b.id }}'">
+                <span class="bn">{{ b.customer_name }}</span><span class="bt">{{ b.slot_short }}</span></td>
+              {% set ns.skip = span - 1 %}
+            {% elif grid[fid][h] == 'past' %}<td class="past"></td>
+            {% else %}<td class="free"></td>{% endif %}
+          {% endif %}
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+
+<div class="section-title">รอลูกค้าโอนเงิน</div>
+{% if not pending %}<div class="card center muted small" style="padding:1.2rem">ไม่มี</div>{% endif %}
+<div class="list">
+  {% for b in pending %}
+  <a class="lrow bar bar-PENDING_PAYMENT" href="/admin/bookings/{{ b.id }}">
+    <span class="lic" style="background:var(--amber-50);color:var(--amber)">{{ b.field_id }}</span>
+    <div class="grow"><div class="lt">{{ b.customer_name }} · {{ b.field_name }}</div>
+      <div class="ls">{{ b.date_short }} {{ b.slot_short }} · หมดเวลา {{ b.expires_at[11:16] }} น.</div></div>
+    <div class="lr"><div class="amt">{{ money(b.amount) }} ฿</div></div>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}
+<div class="toast hidden" id="toast" role="button" tabindex="0">มีรายการอัปเดตใหม่ แตะเพื่อรีเฟรช</div>
+<script>
+const key0 = "{{ stats.waiting_admin }}/{{ stats.pending_payment }}";
+const toast = document.getElementById("toast");
+toast.addEventListener("click", () => location.reload());
+setInterval(async () => {   // ไม่รีเฟรชหน้าเอง เพื่อไม่ให้หน้าเด้งตอนแอดมินกำลังเลื่อนหรือพิมพ์
+  try {
+    const j = await (await fetch("/api/admin/summary")).json();
+    if (`${j.waiting_admin}/${j.pending_payment}` !== key0) toast.classList.remove("hidden");
+  } catch (e) {}
+}, 8000);
+</script>
+{% endblock %}

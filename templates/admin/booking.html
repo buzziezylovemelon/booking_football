@@ -1,0 +1,110 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ b.id }}{% endblock %}
+{% block appbar_left %}<a class="icon-btn back-btn" href="/admin" aria-label="กลับ">{{ icon('back') }}</a>{% endblock %}
+{% block heading %}{{ b.id }}{% endblock %}
+{% block content %}
+{% set real = b.slip_result_obj and b.slip_result_obj.mode == 'real_unverified' %}
+<div class="desk-grid wide-r">
+  <div>
+    <div class="pcard {{ 'dark' if b.status in ('EXPIRED', 'REJECTED', 'CANCELLED') }}" style="flex:none">
+      <div class="top">
+        <div class="eyebrow">{{ b.id }} <span class="badge" style="background:rgba(255,255,255,.22);color:#fff">{{ b.status_th }}</span></div>
+        <div class="big">{{ b.customer_name }}</div>
+        <div class="mono" style="letter-spacing:.5px;font-size:.88rem">{{ b.field_name }} · {{ b.date_th }} · {{ b.slot_short }} น.</div>
+      </div>
+      <div class="bottom">
+        <div><div class="k">ยอด</div><div class="v">{{ money(b.amount) }} บาท</div></div>
+        <div style="text-align:right"><div class="k">ช่องทาง</div><div class="v">{{ b.channel }}</div></div>
+      </div>
+    </div>
+
+    <div class="mob-only">
+      <div class="section-title">รูปสลิปที่ผ่านการตรวจ</div>
+      <div class="card center">
+        {% if b.slip_path %}<img class="slip-img" src="/media/slips/{{ b.slip_path }}" alt="สลิป">
+        {% else %}<div class="muted small" style="padding:1.2rem 0">ยังไม่มีสลิปที่ผ่านการตรวจ</div>{% endif %}
+      </div>
+    </div>
+
+    <div class="section-title">การดำเนินการ</div>
+    <div class="card">
+      {% if b.status == 'SLIP_VERIFIED' %}
+        {% if real %}
+        <div class="note warn mb-2">{{ icon('alert', 'sm') }}<div>
+          <b>สลิปธนาคารจริง — ระบบยังไม่ได้ยืนยันยอดเงินกับธนาคาร</b><br>
+          ผ่านแล้ว: QR ของธนาคารจริง, QR ไม่ถูกดัดแปลง, ไม่ใช่สลิปซ้ำ<br>
+          ก่อนกดยืนยัน ให้ดูรูปสลิปว่า ยอดเงิน <b>{{ money(b.amount) }} บาท</b>, ผู้รับเป็นบัญชีของสนาม
+          และเวลาโอนหลัง {{ b.created_at[11:16] }} น. หรือเช็กยอดเข้าในแอปธนาคารของสนาม</div></div>
+        {% else %}
+        <div class="note info mb-2">{{ icon('shield', 'sm') }}<span>สลิปผ่านการตรวจอัตโนมัติแล้ว ตรวจรูปสลิปอีกครั้งก่อนกดยืนยัน</span></div>
+        {% endif %}
+        <form method="post" action="/admin/bookings/{{ b.id }}/approve">
+          <button class="btn block lg">{{ icon('check', 'sm') }} ยืนยันการจอง และส่งใบจองให้ลูกค้า</button>
+        </form>
+      {% endif %}
+      {% if b.status in ('SLIP_VERIFIED', 'PENDING_PAYMENT') %}
+        <form method="post" action="/admin/bookings/{{ b.id }}/reject" class="row mt-2">
+          <input type="text" name="note" placeholder="เหตุผลที่ปฏิเสธ (ส่งให้ลูกค้า)" class="grow">
+          <button class="btn danger">ปฏิเสธ</button>
+        </form>
+      {% endif %}
+      {% if b.status in ('SLIP_VERIFIED', 'PENDING_PAYMENT', 'CONFIRMED') %}
+        <form method="post" action="/admin/bookings/{{ b.id }}/cancel" class="row mt-1" onsubmit="return confirm('ยกเลิกการจองนี้?')">
+          <input type="text" name="note" placeholder="เหตุผลการยกเลิก" class="grow">
+          <button class="btn ghost">ยกเลิก</button>
+        </form>
+      {% else %}
+        <div class="muted small">รายการนี้ปิดแล้ว ไม่มีการดำเนินการ</div>
+      {% endif %}
+    </div>
+
+    <div class="section-title">ข้อมูลการจอง</div>
+    <div class="card">
+      <dl class="kv">
+        <dt>ผู้จอง</dt><dd>{{ b.customer_name }}</dd>
+        <dt>เบอร์โทร</dt><dd>{{ b.phone or '—' }}</dd>
+        <dt>สนาม</dt><dd>{{ b.field_name }}</dd>
+        <dt>วันที่</dt><dd>{{ b.date_th }}</dd>
+        <dt>เวลา</dt><dd>{{ b.slot }}</dd>
+        <dt>สร้างเมื่อ</dt><dd>{{ b.created_at[:16].replace('T', ' ') }}</dd>
+        {% if b.chat_user %}<dt>ผู้ใช้แชต</dt><dd class="small">{{ b.chat_user }}</dd>{% endif %}
+        {% if b.slip_ref %}<dt>เลขอ้างอิงสลิป</dt><dd class="small">{{ b.slip_ref }}</dd>{% endif %}
+        {% if b.admin_note %}<dt>หมายเหตุ</dt><dd>{{ b.admin_note }}</dd>{% endif %}
+      </dl>
+    </div>
+
+    <div class="section-title">ประวัติการตรวจสลิป <span class="link">{{ checks|length }} ครั้ง</span></div>
+    <div class="list">
+      {% for c in checks %}
+      <div class="card tight">
+        <div class="row between">
+          <span class="badge {{ 'st-CONFIRMED' if c.ok else 'bad' }}">{{ 'ผ่าน' if c.ok else 'ไม่ผ่าน' }}</span>
+          <span class="tiny muted">{{ c.created_at[11:19] }}</span>
+        </div>
+        <div class="bold small mt-1">{{ c.summary }}</div>
+        {% if c.result_obj %}
+        <ul class="checks">
+          {% for k in c.result_obj.checks %}
+          <li class="{{ 'ok' if k.ok else 'no' }}"><span class="ci">{{ icon('check' if k.ok else 'x') }}</span>
+            <span>{{ k.label }}{% if k.detail %}<span class="d">{{ k.detail }}</span>{% endif %}</span></li>
+          {% endfor %}
+        </ul>
+        {% for w in c.result_obj.warnings %}<div class="note warn small mt-1">{{ icon('alert', 'sm') }}<span>{{ w }}</span></div>{% endfor %}
+        {% endif %}
+        {% if c.slip_path %}<a class="btn soft sm mt-1" href="/media/slips/{{ c.slip_path }}" target="_blank">{{ icon('image', 'xs') }} ดูรูปที่ส่งมา</a>{% endif %}
+      </div>
+      {% else %}
+      <div class="card center muted small" style="padding:1.2rem">ลูกค้ายังไม่ได้ส่งสลิป</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <aside class="sticky-col desk-only">
+    <div class="section-title" style="margin-top:0">รูปสลิปที่ผ่านการตรวจ</div>
+    <div class="card center">
+      {% if b.slip_path %}<img class="slip-img" src="/media/slips/{{ b.slip_path }}" alt="สลิป">
+      {% else %}<div class="muted small" style="padding:2rem 0">{{ icon('image', 'lg') }}<br>ยังไม่มีสลิปที่ผ่านการตรวจ</div>{% endif %}
+    </div>
+  </aside>
+</div>
+{% endblock %}

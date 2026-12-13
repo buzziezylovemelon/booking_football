@@ -1,0 +1,248 @@
+{% extends "base.html" %}
+{% block title %}จองสนาม — Demo Arena{% endblock %}
+{% block heading %}<span class="mob-only">Demo Arena</span><span class="desk-only">จองสนามฟุตบอล</span>{% endblock %}
+{% block content %}
+<div class="desk-grid">
+  <div>
+    <div class="hero-scroll">
+      <div class="pcard">
+        <div class="top">
+          <div class="eyebrow">Demo Arena <span class="chip-ph"></span></div>
+          <div class="big">สนามหญ้าเทียม 7 คน<br>6 สนาม พร้อมไฟ LED</div>
+        </div>
+        <div class="bottom">
+          <div><div class="k">ก่อน 18:00</div><div class="v">{{ money(day_rate) }} ฿/ชม.</div></div>
+          <div><div class="k">ตั้งแต่ 18:00</div><div class="v">{{ money(night_rate) }} ฿/ชม.</div></div>
+          <div style="text-align:right"><div class="k">เปิด</div><div class="v">08–24 น.</div></div>
+        </div>
+      </div>
+      <a class="pcard dark" id="nextCard" href="/chat">
+        <div class="top">
+          <div class="eyebrow"><span id="ncLabel">การจองถัดไป</span> <span class="chip-ph"></span></div>
+          <div class="big" id="ncTitle">ยังไม่มีการจอง</div>
+          <div class="mono" id="ncSub" style="letter-spacing:.5px;font-size:.85rem">เลือกเวลาด้านล่าง หรือถามบอตได้เลย</div>
+        </div>
+        <div class="bottom">
+          <div><div class="k">สถานะ</div><div class="v" id="ncStatus">—</div></div>
+          <div style="text-align:right"><div class="k">ยอด</div><div class="v" id="ncAmt">—</div></div>
+        </div>
+      </a>
+    </div>
+
+    <form class="card ai-box mt-1" action="/chat" method="get">
+      <textarea name="q" id="aiq" rows="2" placeholder="ถามแอดมิน AI ได้เลย เช่น “พรุ่งนี้หลัง 2 ทุ่มมีสนามไหนว่างติดกัน 2 ชั่วโมง”"></textarea>
+      <div class="bar">
+        <button type="button" class="chip sm" data-q="วันนี้มีสนามไหนว่างบ้าง">ว่างวันนี้</button>
+        <button type="button" class="chip sm" data-q="ตอนนี้สนามไหนมีคนเล่นบ้าง">ดูกล้อง</button>
+        <button type="button" class="chip sm" data-q="ห้ามใส่ปุ่มเหล็กใช่ไหม">กฎสนาม</button>
+        <span class="grow"></span>
+        <button class="btn ai"><span class="spark">{{ icon('spark', 'xs') }}</span> ถามบอต</button>
+      </div>
+    </form>
+
+    <div id="book" style="scroll-margin-top:70px"></div>
+    <div class="section-title">เลือกวัน <span class="link" id="monthLabel"></span></div>
+    <div class="chips nowrap" id="days">
+      {% for d in days %}
+      <button type="button" class="day-chip {{ 'on' if loop.first }}" data-date="{{ d.iso }}">
+        <div class="dow">{{ d.label }}</div>
+        <div class="dnum">{{ d.day }}</div>
+        <div class="mon">{{ d.mon }}</div>
+      </button>
+      {% endfor %}
+    </div>
+
+    <div class="section-title">เลือกสนาม <span class="link">หญ้าเทียม 7 คน ทุกสนาม</span></div>
+    <div class="chips" id="fields"></div>
+
+    <div class="section-title">เลือกเวลา <span class="link">แตะเวลาเริ่ม แล้วแตะเวลาสุดท้าย</span></div>
+    <div class="card">
+      <div class="slot-grid" id="slots"></div>
+      <div class="legend">
+        <span><i style="background:#fff;border:1px solid var(--line)"></i>ว่าง</span>
+        <span><i style="background:#f6faf9;border:1px solid var(--line)"></i>ช่วงเปิดไฟ</span>
+        <span><i style="background:#f1f3f3"></i>เต็ม / ผ่านไปแล้ว</span>
+        <span><i style="background:var(--teal)"></i>ที่เลือก</span>
+      </div>
+    </div>
+  </div>
+
+  <aside class="sticky-col">
+    <div class="sheet as-card" id="sheet">
+      <div class="grab"></div>
+      <div class="row between mb-1">
+        <h2 style="font-size:1.05rem">สรุปการจอง</h2>
+        <button type="button" class="icon-btn sheet-close mob-only" id="sheetClose" aria-label="ปิด">{{ icon('x') }}</button>
+      </div>
+      <div id="emptySel" class="note info">{{ icon('clock', 'sm') }} ยังไม่ได้เลือกเวลา — เลือกวัน สนาม และเวลาก่อนนะครับ</div>
+      <div id="selBox" class="hidden">
+        <dl class="kv">
+          <dt>สนาม</dt><dd id="sField"></dd>
+          <dt>วันที่</dt><dd id="sDate"></dd>
+          <dt>เวลา</dt><dd id="sTime"></dd>
+          <dt>ค่าสนาม</dt><dd id="sBreak"></dd>
+        </dl>
+        <div class="amount-box mt-2"><div class="label" style="margin:0">ยอดที่ต้องชำระ</div><div class="v" id="sTotal"></div></div>
+      </div>
+      <form id="form" class="mt-2">
+        <div class="field"><label for="name">ชื่อผู้จอง</label>
+          <input type="text" id="name" required maxlength="60" placeholder="เช่น บัส / ทีมออฟฟิศ A" autocomplete="name"></div>
+        <div class="field"><label for="phone">เบอร์โทร</label>
+          <input type="tel" id="phone" maxlength="15" placeholder="08x-xxx-xxxx" inputmode="tel" autocomplete="tel"></div>
+        <div id="formErr" class="note bad hidden mb-1"></div>
+        <button class="btn block lg" id="submit" disabled>ยืนยันการจอง</button>
+        <p class="tiny muted center mt-1">ล็อกคิวให้ {{ hold_minutes }} นาที ระหว่างโอนเงินและส่งสลิป</p>
+      </form>
+    </div>
+  </aside>
+</div>
+
+<div class="sticky-bar mob-only" id="bar">
+  <div class="grow"><div class="sb-t" id="barT"></div><div class="sb-v" id="barV"></div></div>
+  <button type="button" class="btn" id="barBtn">ต่อไป {{ icon('right', 'sm') }}</button>
+</div>
+<div class="sheet-backdrop" id="backdrop"></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const $ = (id) => document.getElementById(id);
+const MAX_H = {{ max_hours }};
+const pad = (h) => String(h).padStart(2, "0") + ":00";
+let data = null, field = null, sel = null;
+let date = document.querySelector(".day-chip.on").dataset.date;
+
+const isMobile = () => !matchMedia("(min-width: 960px)").matches;
+
+async function load() {
+  data = await (await fetch(`/api/availability?date=${date}`)).json();
+  $("monthLabel").textContent = data.date_th;
+  const freeCount = (f) => Object.values(f.slots).filter(s => s === "free").length;
+  if (!field || !data.fields.find(f => f.id === field && freeCount(f))) {
+    const firstFree = data.fields.find(f => freeCount(f));
+    field = (firstFree || data.fields[0]).id;
+  }
+  $("fields").innerHTML = data.fields.map(f => {
+    const n = freeCount(f);
+    return `<button type="button" class="field-chip ${f.id === field ? "on" : ""} ${n ? "" : "full"}" data-f="${f.id}">
+      <div class="n">${f.name}</div><div class="f">${n ? "ว่าง " + n + " ชม." : "เต็มทั้งวัน"}</div></button>`;
+  }).join("");
+  renderSlots();
+}
+
+function renderSlots() {
+  const f = data.fields.find(x => x.id === field);
+  $("slots").innerHTML = data.hours.map(h => {
+    const st = f.slots[h];
+    let cls = st === "free" ? "" : st;
+    if (h >= 18) cls += " night";
+    if (sel && h >= sel.start && h < sel.end) cls += " sel";
+    return `<button type="button" class="slot ${cls}" data-h="${h}" ${st === "free" ? "" : "disabled"}>
+      <div class="t">${pad(h)}</div><div class="p"><span>${data.rates[h]} ฿</span></div></button>`;
+  }).join("");
+  summary();
+}
+
+function allFree(a, b) {  // ชั่วโมง a..b-1 ว่างทั้งหมด
+  const f = data.fields.find(x => x.id === field);
+  for (let h = a; h < b; h++) if (f.slots[h] !== "free") return false;
+  return true;
+}
+
+$("slots").addEventListener("click", (e) => {
+  const b = e.target.closest(".slot:not([disabled])");
+  if (!b) return;
+  const h = +b.dataset.h;
+  if (!sel) sel = {start: h, end: h + 1};
+  else if (h === sel.start && sel.end - sel.start === 1) sel = null;
+  else if (h >= sel.start && h < sel.end) sel.end = h + 1;
+  else if (h >= sel.end && allFree(sel.start, h + 1) && h + 1 - sel.start <= MAX_H) sel.end = h + 1;
+  else if (h < sel.start && allFree(h, sel.end) && sel.end - h <= MAX_H) sel.start = h;
+  else sel = {start: h, end: h + 1};
+  renderSlots();
+});
+
+$("fields").addEventListener("click", (e) => {
+  const b = e.target.closest(".field-chip");
+  if (!b) return;
+  field = +b.dataset.f; sel = null;
+  document.querySelectorAll(".field-chip").forEach(x => x.classList.toggle("on", x === b));
+  renderSlots();
+});
+
+$("days").addEventListener("click", (e) => {
+  const b = e.target.closest(".day-chip");
+  if (!b) return;
+  document.querySelectorAll(".day-chip").forEach(x => x.classList.toggle("on", x === b));
+  date = b.dataset.date; sel = null;
+  load();
+});
+
+function summary() {
+  const has = !!sel;
+  $("selBox").classList.toggle("hidden", !has);
+  $("emptySel").classList.toggle("hidden", has);
+  $("submit").disabled = !has;
+  $("bar").classList.toggle("show", has);
+  document.body.classList.toggle("has-bar", has);
+  if (!has) { closeSheet(); return; }
+  const f = data.fields.find(x => x.id === field);
+  const cnt = {}; let total = 0;
+  for (let h = sel.start; h < sel.end; h++) { const r = data.rates[h]; cnt[r] = (cnt[r] || 0) + 1; total += r; }
+  const time = `${pad(sel.start)}–${pad(sel.end)} น.`;
+  $("sField").textContent = `${f.name} (${f.kind})`;
+  $("sDate").textContent = data.date_th;
+  $("sTime").textContent = `${time} · ${sel.end - sel.start} ชม.`;
+  $("sBreak").textContent = Object.entries(cnt).map(([r, n]) => `${(+r).toLocaleString()} × ${n}`).join(" + ");
+  $("sTotal").innerHTML = `${total.toLocaleString()} <small>บาท</small>`;
+  $("barT").textContent = `${f.name} · ${time}`;
+  $("barV").textContent = `${total.toLocaleString()} บาท`;
+}
+
+function openSheet() { if (isMobile()) { $("sheet").classList.add("show"); $("backdrop").classList.add("show"); } }
+function closeSheet() { $("sheet").classList.remove("show"); $("backdrop").classList.remove("show"); }
+$("barBtn").addEventListener("click", openSheet);
+$("backdrop").addEventListener("click", closeSheet);
+$("sheetClose").addEventListener("click", closeSheet);
+
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!sel) return;
+  $("formErr").classList.add("hidden");
+  $("submit").disabled = true;
+  $("submit").textContent = "กำลังจอง...";
+  const r = await fetch("/api/bookings", {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({field_id: field, date: data.date, start: sel.start, end: sel.end,
+                          name: $("name").value, phone: $("phone").value, user: window.UID}),
+  });
+  const j = await r.json();
+  if (r.ok) { localStorage.setItem("lastName", $("name").value); location.href = j.pay_url; return; }
+  $("formErr").textContent = j.error || "จองไม่สำเร็จ";
+  $("formErr").classList.remove("hidden");
+  $("submit").textContent = "ยืนยันการจอง";
+  sel = null; await load();
+});
+
+document.querySelectorAll(".chip[data-q]").forEach(b =>
+  b.addEventListener("click", () => { $("aiq").value = b.dataset.q; $("aiq").focus(); }));
+
+// การ์ด "การจองถัดไป"
+(async () => {
+  const j = await (await fetch(`/api/my-bookings?user=${window.UID}`)).json();
+  const next = j.items.filter(b => ["PENDING_PAYMENT", "SLIP_VERIFIED", "CONFIRMED"].includes(b.status))
+                      .sort((a, b) => (a.date + a.start_hour).localeCompare(b.date + b.start_hour))[0];
+  if (!next) return;
+  $("nextCard").href = `/pay/${next.id}`;
+  $("ncTitle").textContent = `${next.field_name} · ${next.slot_short}`;
+  $("ncSub").textContent = next.date_th;
+  $("ncStatus").textContent = next.status_th;
+  $("ncAmt").textContent = next.amount.toLocaleString() + " ฿";
+})();
+
+$("name").value = localStorage.getItem("lastName") || "";
+if (location.hash === "#book") setTimeout(() => $("book").scrollIntoView({behavior: "smooth"}), 50);
+load();
+setInterval(() => { if (!sel) load(); }, 30000);
+</script>
+{% endblock %}

@@ -1,0 +1,68 @@
+"""ทดลองคุยกับบอตผ่าน terminal (ใช้สมองเดียวกับที่จะต่อ LINE)
+
+รัน:  .venv\\Scripts\\python chat_cli.py
+คำสั่งพิเศษ: /reset = เริ่มคุยใหม่, /user ชื่อ = สลับเป็นลูกค้าอีกคน, /quit = ออก
+"""
+import logging
+import sys
+
+from app import chat, llm
+from app.config import CAMERA_DIR, OLLAMA_MODEL, PUBLIC_BASE_URL
+from app.db import init_db
+
+
+def show(msgs):
+    for m in msgs:
+        if m["type"] == "text":
+            print("\nบอต: " + m["text"].replace("\n", "\n   "))
+        elif m["type"] == "link":
+            print(f"\nลิงก์: {m['text']}\n   {PUBLIC_BASE_URL}{m['path']}")
+        elif m["type"] == "image":
+            fname = m["path"].split("/")[-1].split("?")[0]
+            print(f"\nรูป: {m['caption']}\n   ไฟล์ภาพ: {CAMERA_DIR / fname}")
+
+
+def main():
+    for stream in (sys.stdout, sys.stdin):
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
+    logging.basicConfig(level=logging.WARNING)
+    init_db()
+    user = "cli:tester"
+    if llm.available():
+        print(f"กำลังโหลดโมเดล {OLLAMA_MODEL} ... (ครั้งแรกอาจใช้เวลาสักครู่)")
+        llm.warmup()
+        ai = f"เปิด ({OLLAMA_MODEL})"
+    else:
+        ai = "ปิด/ไม่พบ Ollama — ใช้กฎอย่างเดียว"
+    print("=" * 60)
+    print(" Demo Arena — ทดลองแชตจองสนาม (terminal)")
+    print(f" AI: {ai}")
+    print(" /reset เริ่มใหม่ | /user ชื่อ สลับลูกค้า | /quit ออก")
+    print("=" * 60)
+    show([{"type": "text", "text": chat.HELP_TEXT}])
+    while True:
+        try:
+            msg = input(f"\nคุณ [{user}] > ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            break
+        if not msg:
+            continue
+        if msg in ("/quit", "/exit", "/q"):
+            break
+        if msg == "/reset":
+            chat.reset_session(user)
+            print("   (เริ่มบทสนทนาใหม่)")
+            continue
+        if msg.startswith("/user"):
+            user = "cli:" + (msg[5:].strip() or "tester")
+            print(f"   (ตอนนี้คุยในนาม {user})")
+            continue
+        show(chat.handle(user, msg, channel="chat"))
+
+
+if __name__ == "__main__":
+    main()

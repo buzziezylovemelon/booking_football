@@ -1,0 +1,67 @@
+"""ค่าตั้งค่าทั้งหมดของระบบ (อ่านจากไฟล์ .env ได้)"""
+import os
+from datetime import timedelta, timezone
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+def _load_env() -> None:
+    env_file = BASE_DIR / ".env"
+    if not env_file.exists():
+        return
+    for line in env_file.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+_load_env()
+
+# เวลาไทย (UTC+7) ใช้ offset ตรง ๆ เพราะ Windows ไม่มีฐานข้อมูล timezone ในตัว
+TZ = timezone(timedelta(hours=7))
+
+DATA_DIR = BASE_DIR / "data"
+DB_PATH = Path(os.getenv("DB_PATH", str(DATA_DIR / "booking.db")))
+SLIP_DIR = DATA_DIR / "slips"
+CAMERA_DIR = DATA_DIR / "camera"
+RULES_FILE = BASE_DIR / "knowledge" / "rules.md"
+
+# URL ที่ลูกค้าเปิดได้ (ตอนต่อ LINE ต้องเป็น https เช่น URL จาก ngrok)
+PUBLIC_BASE_URL = os.getenv("PUBLIC_BASE_URL", "http://localhost:8000").rstrip("/")
+
+# ---- AI (Ollama) ----
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434").rstrip("/")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
+USE_LLM = os.getenv("USE_LLM", "1") == "1"
+LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "60"))
+
+# ---- LINE Messaging API ----
+LINE_CHANNEL_SECRET = os.getenv("LINE_CHANNEL_SECRET", "")
+LINE_CHANNEL_ACCESS_TOKEN = os.getenv("LINE_CHANNEL_ACCESS_TOKEN", "")
+
+# ---- ธนาคารจำลอง (ใช้เซ็น QR บนสลิปทดสอบ) ----
+DEMO_BANK_SECRET = os.getenv("DEMO_BANK_SECRET", "demo-bank-secret-change-me")
+
+# ---- ข้อมูลสนาม (mock) ----
+VENUE_NAME = "Demo Arena สนามฟุตบอลหญ้าเทียม"
+OPEN_HOUR = 8          # เปิด 08:00
+CLOSE_HOUR = 24        # ปิด 24:00
+LIGHT_HOUR = 18        # ตั้งแต่ 18:00 เปิดไฟ ราคากลางคืน
+DAY_RATE = 500         # บาท/ชม. ก่อน 18:00
+NIGHT_RATE = 700       # บาท/ชม. ตั้งแต่ 18:00
+HOLD_MINUTES = 15      # ล็อกคิวรอโอนเงิน
+MAX_HOURS = 6          # จองได้สูงสุดต่อครั้ง
+MAX_DAYS_AHEAD = 60    # จองล่วงหน้าได้ไม่เกิน
+
+FIELDS = [(i, f"สนาม {i}", "หญ้าเทียม 7 คน") for i in range(1, 7)]
+
+# บัญชีรับเงินของสนาม (mock)
+RECEIVER_NAME = "บจก. เดโม่ อารีน่า"
+RECEIVER_ACCOUNT = "123-4-56789-0"
+PROMPTPAY_ID = "0812345678"
+
+for _d in (DATA_DIR, SLIP_DIR, CAMERA_DIR, DB_PATH.parent):
+    _d.mkdir(parents=True, exist_ok=True)

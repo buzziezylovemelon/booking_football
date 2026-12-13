@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+{% block title %}รายการจอง{% endblock %}
+{% block heading %}รายการจองทั้งหมด{% endblock %}
+{% block content %}
+<div class="chips">
+  <a class="chip {{ 'on' if not status }}" href="/admin/bookings">ทั้งหมด</a>
+  {% for k, v in STATUS_TH.items() %}
+  <a class="chip {{ 'on' if status == k }}" href="?status={{ k }}">{{ v }}</a>
+  {% endfor %}
+</div>
+<div class="section-title">{{ STATUS_TH.get(status, 'ทุกสถานะ') }} <span class="link">{{ items|length }} รายการ</span></div>
+<div class="list">
+  {% for b in items %}
+  <a class="lrow bar bar-{{ b.status }}" href="/admin/bookings/{{ b.id }}">
+    <span class="lic">{{ b.field_id }}</span>
+    <div class="grow">
+      <div class="lt">{{ b.customer_name }}</div>
+      <div class="ls" style="color:var(--ink-2)">{{ b.field_name }} &middot; {{ b.slot_short }} &middot; {{ b.date_short }}</div>
+      <div class="ls">{{ b.id }} &middot; {{ b.channel }}</div>
+    </div>
+    <div class="lr"><div class="amt">{{ money(b.amount) }} ฿</div><span class="badge st-{{ b.status }}">{{ b.status_th }}</span></div>
+  </a>
+  {% else %}
+  <div class="card center muted small" style="padding:1.6rem">ไม่มีรายการ</div>
+  {% endfor %}
+</div>
+{% endblock %}
