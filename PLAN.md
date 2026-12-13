@@ -105,19 +105,22 @@
 
 ## ขั้น 3 — ห่อฟังก์ชันเป็น LangChain Tools (M)
 **ทำไม:** Agent ต้องมี "เครื่องมือ" ที่ทำงานแม่นยำ แยกออกจาก LLM
-- [ ] ติดตั้ง `langchain`, `langchain-ollama`, `langgraph`
-- [ ] `app/agent/tools.py` ด้วย `@tool` พร้อมคำอธิบายภาษาไทยที่ชัด:
-  - `resolve_datetime(text)` แปลงภาษาพูดเป็นวัน/เวลา (ใช้ `nlp.py` เดิม — LLM คำนวณวันที่พลาดบ่อย จึงให้ tool ที่แน่นอนทำแทน)
-  - `get_availability(date, start?, end?, min_hours?, field?)`
-  - `search_rules(question)` (ขั้น 2)
+- [x] ติดตั้ง `langchain` 1.4, `langchain-ollama`, `langgraph`
+- [x] `app/agent/tools.py` 6 ตัว (`@tool` คำอธิบายสั้นภาษาไทย มีตัวอย่างอาร์กิวเมนต์):
+  - `get_availability(date, start?, end?, min_hours?, field?)` ตารางว่างทั้งวัน / ช่วงเวลา + ราคา + เวลาใกล้เคียงถ้าไม่ว่าง
+  - `search_rules(question)` ค้นกฎด้วย RAG ขั้น 2
   - `quote_price(start, end)`
-  - `check_camera(field)`
-  - `check_booking_status(booking_id | user)`
-  - `prepare_booking(field, date, start, end, name)` → สร้าง "ร่าง" ยังไม่ล็อกคิว
-- [ ] **การจองจริงต้องผ่านการยืนยันของลูกค้าเสมอ** (`confirm_booking` ถูกเรียกจากปุ่ม/ข้อความ "ยืนยัน" ไม่ใช่ LLM ตัดสินเอง)
-- [ ] เทสต์แต่ละ tool เดี่ยว ๆ โดยไม่ใช้ LLM
+  - `check_camera(field?)` ส่งรูปเป็น artifact (ไม่ส่งเข้า LLM)
+  - `check_booking_status(booking_id?)` ผู้ใช้มาจาก config ของระบบ LLM ดูการจองของคนอื่นไม่ได้
+  - `prepare_booking(field, date, start, end, name?)` → สร้าง "ร่าง" ยังไม่ล็อกคิว
+- [x] `resolve_datetime` ไม่ทำเป็น tool (คุมไม่ให้เกิน 6 ตัว) เปลี่ยนเป็น `datetime_hint()` ที่ระบบแนบให้ LLM ใน prompt ตามแผนขั้น 4
+- [x] **การจองจริงต้องผ่านการยืนยันของลูกค้าเสมอ** (`prepare_booking` แค่ตั้งร่าง แล้วระบบเดิมรอคำว่า "ยืนยัน")
+- [x] อาร์กิวเมนต์ผิด (วันผิดรูปแบบ เวลานอกช่วง ชนิดข้อมูลผิด) ส่งกลับเป็นข้อความให้ LLM แก้ ไม่ crash
+- [x] เทสต์แต่ละ tool เดี่ยว ๆ โดยไม่ใช้ LLM (20 เทสต์) และเช็กว่า schema แปลงให้ ChatOllama ได้
 
 **เสร็จเมื่อ:** เทสต์ tools ผ่านทั้งหมด และเรียกผ่าน `tool.invoke()` ได้ · **tag:** `v3-tools`
+
+**ผล (2026-12-14):** 120 เทสต์ผ่าน (tools 20) · คำอธิบาย tools ทั้งหมดรวม ~1,000 ตัวอักษร (สั้นพอสำหรับโมเดล 3B)
 
 ## ขั้น 4 — LangChain Agent บน qwen2.5:3b (L) — ขั้นเสี่ยงสุด
 **ทำไม:** หัวใจของใบสมัคร (AI Agent + LangChain)
@@ -176,7 +179,7 @@
 | 0 | ตาข่ายนิรภัย (git + เทสต์) | เสร็จ (88 เทสต์ผ่าน) | `v0-baseline` |
 | 1 | ชุดวัดผล + baseline | เสร็จ (exact 78.8% / 82.7% กับ LLM) | `v1-eval-baseline` |
 | 2 | RAG: embedding + ChromaDB | เสร็จ (hit@1 78.1% → 84.4%) | `v2-rag-vector` |
-| 3 | LangChain tools | ยังไม่เริ่ม | |
+| 3 | LangChain tools | เสร็จ (6 tools, 20 เทสต์) | `v3-tools` |
 | 4 | LangChain Agent (qwen2.5:3b) | ยังไม่เริ่ม | |
 | 5 | ต่อเข้าระบบ | ยังไม่เริ่ม | |
 | 6 | YOLOv8 ตรวจจับคน (ทางเลือก) | ยังไม่เริ่ม | |

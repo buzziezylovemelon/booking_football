@@ -74,6 +74,7 @@ terminal กับเว็บใช้ฐานข้อมูลเดีย�
 | `app/llm.py` | เรียก Ollama qwen: แยกเจตนา + เรียบเรียงคำตอบเรื่องกฎ |
 | `app/rag.py` + `knowledge/rules.md` | ค้นกฎสนาม (เลือกแบบ vector / ngram) |
 | `app/rag_vector.py` | embedding (PyTorch) + ChromaDB |
+| `app/agent/tools.py` | LangChain tools 6 ตัว ห่อฟังก์ชันของระบบให้ Agent เรียก |
 | `app/slip.py` | ตรวจสลิป, สร้างสลิปทดสอบ, QR พร้อมเพย์ |
 | `app/camera.py` | กล้องจำลอง (จุดเสียบ YOLOv8 ภายหลัง) |
 | `app/notify.py` | แจ้งเตือนลูกค้า (จุดเสียบ LINE push ภายหลัง) |
