@@ -5,8 +5,9 @@
 ## วิธีรัน
 
 ```powershell
-# ติดตั้ง (ครั้งแรกครั้งเดียว)
+# ติดตั้ง (ครั้งแรกครั้งเดียว) — PyTorch แบบ CPU ก่อน แล้วค่อยแพ็กเกจอื่น
 python -m venv .venv
+.venv\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
 .venv\Scripts\python -m pip install -r requirements.txt
 
 # 1) ทดลองคุยกับบอตใน terminal
@@ -45,6 +46,13 @@ terminal กับเว็บใช้ฐานข้อมูลเดีย�
 | ถูกทุกช่อง | 78.8% | 82.7% |
 | ค้นกฎ hit@1 / hit@3 | 78.1% / 90.6% | 78.1% / 90.6% |
 
+**ค้นกฎสนาม (RAG):** embedding `multilingual-e5-small` (PyTorch) + ChromaDB แบ่งเอกสารชิ้นละ 2 วลี
+
+| วิธี | hit@1 | hit@3 |
+|---|---|---|
+| ngram (เดิม) | 78.1% | 90.6% |
+| embedding + ChromaDB | 84.4% | 93.8% |
+
 ## ขั้นตอนการจอง
 
 1. **ถามในแชต / เลือกในเว็บ** — "พรุ่งนี้หลัง 2 ทุ่มว่างไหม", "จองสนาม 3 เสาร์นี้ 19:00-21:00 ชื่อบัส"
@@ -64,7 +72,8 @@ terminal กับเว็บใช้ฐานข้อมูลเดีย�
 | `app/nlp.py` | แปลภาษาพูดไทยเป็นวัน/เวลา ("ศุกร์หน้า 2 ทุ่ม", "7 เดือน 12") |
 | `app/chat.py` | สมองแชตบอต (ใช้ร่วมทุกช่องทาง) |
 | `app/llm.py` | เรียก Ollama qwen: แยกเจตนา + เรียบเรียงคำตอบเรื่องกฎ |
-| `app/rag.py` + `knowledge/rules.md` | ค้นกฎสนาม |
+| `app/rag.py` + `knowledge/rules.md` | ค้นกฎสนาม (เลือกแบบ vector / ngram) |
+| `app/rag_vector.py` | embedding (PyTorch) + ChromaDB |
 | `app/slip.py` | ตรวจสลิป, สร้างสลิปทดสอบ, QR พร้อมเพย์ |
 | `app/camera.py` | กล้องจำลอง (จุดเสียบ YOLOv8 ภายหลัง) |
 | `app/notify.py` | แจ้งเตือนลูกค้า (จุดเสียบ LINE push ภายหลัง) |

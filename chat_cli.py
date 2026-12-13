@@ -6,7 +6,7 @@
 import logging
 import sys
 
-from app import chat, llm
+from app import chat, llm, rag
 from app.config import CAMERA_DIR, OLLAMA_MODEL, PUBLIC_BASE_URL
 from app.db import init_db
 
@@ -30,6 +30,8 @@ def main():
             pass
     logging.basicConfig(level=logging.WARNING)
     init_db()
+    print("กำลังโหลดโมเดลค้นกฎสนาม ...")
+    rag.warmup()
     user = "cli:tester"
     if llm.available():
         print(f"กำลังโหลดโมเดล {OLLAMA_MODEL} ... (ครั้งแรกอาจใช้เวลาสักครู่)")
@@ -40,6 +42,7 @@ def main():
     print("=" * 60)
     print(" Demo Arena — ทดลองแชตจองสนาม (terminal)")
     print(f" AI: {ai}")
+    print(f" ค้นกฎสนาม: {rag.active_backend()}")
     print(" /reset เริ่มใหม่ | /user ชื่อ สลับลูกค้า | /quit ออก")
     print("=" * 60)
     show([{"type": "text", "text": chat.HELP_TEXT}])

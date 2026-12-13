@@ -103,13 +103,14 @@ def eval_understanding(items: list[dict], use_llm: bool) -> dict:
     }
 
 
-def eval_rag(questions: list[dict]) -> dict:
+def eval_rag(questions: list[dict], backend: str = "ngram") -> dict:
     from app import rag
 
+    rag.search(questions[0]["text"], k=3, backend=backend)   # โหลดโมเดลก่อน ไม่นับเวลา
     rows = []
     for q in questions:
         t0 = time.perf_counter()
-        hits = [h["title"] for h in rag.search(q["text"], k=3)]
+        hits = [h["title"] for h in rag.search(q["text"], k=3, backend=backend)]
         ms = (time.perf_counter() - t0) * 1000
         rank = next((i + 1 for i, h in enumerate(hits) if h in q["accept"]), None)
         rows.append({"id": q["id"], "text": q["text"], "accept": q["accept"], "top3": hits,
@@ -121,6 +122,7 @@ def eval_rag(questions: list[dict]) -> dict:
         "hit@3": sum(r["rank"] is not None for r in rows) / n,
         "mrr": sum(1 / r["rank"] for r in rows if r["rank"]) / n,
         "latency_ms_median": sorted(r["ms"] for r in rows)[n // 2],
+        "backend": backend,
         "rows": rows,
     }
 
@@ -129,10 +131,9 @@ def pct(x) -> str:
     return "-" if x is None else f"{x * 100:.1f}%"
 
 
-def report_md(name: str, meta: dict, u: dict, r: dict) -> str:
+def report_md(name: str, meta: dict, u: dict, rags: dict) -> str:
     lines = [f"# ผลวัด: {name}", "",
-             f"- เวลา: {meta['time']} · commit: `{meta['commit']}` · โหมด: {meta['mode']}"
-             f" · RAG: {meta['rag_backend']}", "",
+             f"- เวลา: {meta['time']} · commit: `{meta['commit']}` · โหมด: {meta['mode']}", "",
              "## 1. ตีความข้อความ", "",
              "| ตัวชี้วัด | ค่า |", "|---|---|",
              f"| จำนวนประโยค | {u['n']} |",
@@ -161,17 +162,22 @@ def report_md(name: str, meta: dict, u: dict, r: dict) -> str:
             if not ok:
                 wrong.append(f"{k}={row['predicted'].get(k)} (ควรเป็น {row['expected'][k]})")
         lines.append(f"| {row['id']} | {row['text']} | {'; '.join(wrong)} |")
+    names = list(rags)
     lines += ["", "## 2. ค้นกฎสนาม (RAG)", "",
-              "| ตัวชี้วัด | ค่า |", "|---|---|",
-              f"| จำนวนคำถาม | {r['n']} |", f"| hit@1 | {pct(r['hit@1'])} |",
-              f"| hit@3 | {pct(r['hit@3'])} |", f"| MRR | {r['mrr']:.3f} |",
-              f"| เวลาค้น (median) | {r['latency_ms_median']:.1f} ms |", "",
-              "### คำถามที่อันดับ 1 ไม่ตรง", "", "| id | คำถาม | ควรได้ | ได้ (top 3) |",
-              "|---|---|---|---|"]
-    for row in r["rows"]:
-        if row["rank"] != 1:
-            lines.append(f"| {row['id']} | {row['text']} | {' / '.join(row['accept'])} | "
-                         f"{' / '.join(row['top3']) or '-'} |")
+              "| ตัวชี้วัด | " + " | ".join(names) + " |", "|---|" + "---|" * len(names),
+              "| จำนวนคำถาม | " + " | ".join(str(rags[k]["n"]) for k in names) + " |",
+              "| hit@1 | " + " | ".join(pct(rags[k]["hit@1"]) for k in names) + " |",
+              "| hit@3 | " + " | ".join(pct(rags[k]["hit@3"]) for k in names) + " |",
+              "| MRR | " + " | ".join(f"{rags[k]['mrr']:.3f}" for k in names) + " |",
+              "| เวลาค้น (median) | " + " | ".join(f"{rags[k]['latency_ms_median']:.1f} ms"
+                                                    for k in names) + " |"]
+    for k in names:
+        lines += ["", f"### {k}: คำถามที่อันดับ 1 ไม่ตรง", "",
+                  "| id | คำถาม | ควรได้ | ได้ (top 3) |", "|---|---|---|---|"]
+        for row in rags[k]["rows"]:
+            if row["rank"] != 1:
+                lines.append(f"| {row['id']} | {row['text']} | {' / '.join(row['accept'])} | "
+                             f"{' / '.join(row['top3']) or '-'} |")
     return "\n".join(lines) + "\n"
 
 
@@ -179,6 +185,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--llm", action="store_true", help="ใช้ LLM สำรองเมื่อกฎตีความไม่ออก")
     ap.add_argument("--save", metavar="NAME", help="บันทึกผลที่ eval/results/NAME.json และ .md")
+    ap.add_argument("--rag", default="ngram,vector",
+                    help="แบบการค้นกฎที่จะวัด คั่นด้วยจุลภาค (ngram, vector)")
     args = ap.parse_args()
 
     for stream in (sys.stdout, sys.stderr):
@@ -200,7 +208,8 @@ def main() -> None:
         llm.warmup()
 
     u = eval_understanding(load_jsonl(EVAL_DIR / "dataset.jsonl"), use_llm=args.llm)
-    r = eval_rag(load_jsonl(EVAL_DIR / "rag_questions.jsonl"))
+    qs = load_jsonl(EVAL_DIR / "rag_questions.jsonl")
+    rags = {b: eval_rag(qs, backend=b) for b in args.rag.split(",") if b}
     try:
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
                                 capture_output=True, text=True).stdout.strip() or "-"
@@ -208,16 +217,17 @@ def main() -> None:
         commit = "-"
     meta = {"time": datetime.now().strftime("%Y-%m-%d %H:%M"), "commit": commit,
             "mode": f"rules + LLM ({OLLAMA_MODEL})" if args.llm else "rules only",
-            "rag_backend": os.getenv("RAG_BACKEND", "ngram"), "today": TODAY.isoformat()}
+            "today": TODAY.isoformat()}
 
     name = args.save or "latest"
-    md = report_md(name, meta, u, r)
+    md = report_md(name, meta, u, rags)
     print(md)
     if args.save:
         out = EVAL_DIR / "results"
         out.mkdir(exist_ok=True)
         (out / f"{name}.json").write_text(
-            json.dumps({"meta": meta, "understanding": u, "rag": r}, ensure_ascii=False, indent=1),
+            json.dumps({"meta": meta, "understanding": u, "rag": rags}, ensure_ascii=False,
+                       indent=1),
             encoding="utf-8")
         (out / f"{name}.md").write_text(md, encoding="utf-8")
         print(f"บันทึกแล้ว: eval/results/{name}.json และ .md")

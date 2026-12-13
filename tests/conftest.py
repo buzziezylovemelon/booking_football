@@ -13,6 +13,7 @@ _TMP = tempfile.mkdtemp(prefix="booking_test_")
 os.environ["DATA_DIR"] = _TMP
 os.environ["DB_PATH"] = str(Path(_TMP) / "test.db")
 os.environ["USE_LLM"] = "0"          # เทสต์ต้องให้ผลเหมือนเดิมทุกครั้ง ไม่พึ่ง Ollama
+os.environ["RAG_BACKEND"] = "ngram"  # เทสต์ทั่วไปไม่ต้องโหลดโมเดล; เทสต์ vector ระบุ backend เอง
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import pytest  # noqa: E402

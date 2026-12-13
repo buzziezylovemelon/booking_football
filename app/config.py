@@ -39,6 +39,10 @@ OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
 USE_LLM = os.getenv("USE_LLM", "1") == "1"
 LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "60"))
 
+# ---- RAG (ค้นกฎสนาม) ----
+RAG_BACKEND = os.getenv("RAG_BACKEND", "vector")          # vector | ngram
+EMBED_MODEL = os.getenv("EMBED_MODEL", "intfloat/multilingual-e5-small")
+
 # ---- LINE Messaging API ----
 LINE_CHANNEL_SECRET = os.getenv("LINE_CHANNEL_SECRET", "")
 LINE_CHANNEL_ACCESS_TOKEN = os.getenv("LINE_CHANNEL_ACCESS_TOKEN", "")

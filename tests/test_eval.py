@@ -49,5 +49,5 @@ def test_rules_only_not_worse_than_baseline():
 def test_rag_not_worse_than_baseline(backend):
     base = json.loads((ROOT / "eval" / "results" / "baseline_rules.json")
                       .read_text(encoding="utf-8"))
-    r = run_eval.eval_rag(RAG_QS)
+    r = run_eval.eval_rag(RAG_QS, backend=backend)
     assert r["hit@3"] >= base["rag"]["hit@3"]

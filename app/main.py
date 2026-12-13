@@ -25,6 +25,7 @@ from .db import init_db
 async def lifespan(_app: FastAPI):
     init_db()
     threading.Thread(target=llm.warmup, daemon=True).start()
+    threading.Thread(target=rag.warmup, daemon=True).start()   # โหลดโมเดล embedding ล่วงหน้า
     yield
 
 
