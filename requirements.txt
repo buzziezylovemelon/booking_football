@@ -13,3 +13,4 @@ chromadb>=0.5
 langchain>=1.0
 langchain-ollama>=1.0
 langgraph>=1.0
+# ขั้น 6 (ทางเลือก): ติดตั้งแบบ  pip install --no-deps ultralytics ultralytics-thop  และ torchvision (CPU)

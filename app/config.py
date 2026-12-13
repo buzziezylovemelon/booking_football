@@ -45,6 +45,15 @@ AGENT_MODE = os.getenv("AGENT_MODE", "1") == "1"
 RAG_BACKEND = os.getenv("RAG_BACKEND", "vector")          # vector | ngram
 EMBED_MODEL = os.getenv("EMBED_MODEL", "intfloat/multilingual-e5-small")
 
+# ---- กล้อง / ตรวจจับคน (YOLOv8) ----
+# CAMERA_SOURCE = ไฟล์วิดีโอตัวอย่าง (หรือ URL ของสตรีม) ของกล้องสนามหนึ่งตัว ว่าง = ใช้ภาพจำลองทุกสนาม
+CAMERA_SOURCE = os.getenv("CAMERA_SOURCE", "")
+CAMERA_FIELD = int(os.getenv("CAMERA_FIELD", "1"))        # วิดีโอนี้คือกล้องของสนามไหน
+YOLO_MODEL = os.getenv("YOLO_MODEL", "yolov8n.pt")         # ชื่อไฟล์ใน data/models/ หรือ path เต็ม
+YOLO_CONF = float(os.getenv("YOLO_CONF", "0.25"))
+YOLO_IMGSZ = int(os.getenv("YOLO_IMGSZ", "960"))
+PLAYING_MIN_PEOPLE = int(os.getenv("PLAYING_MIN_PEOPLE", "4"))   # กี่คนขึ้นไปถือว่ากำลังเล่น
+
 # ---- LINE Messaging API ----
 LINE_CHANNEL_SECRET = os.getenv("LINE_CHANNEL_SECRET", "")
 LINE_CHANNEL_ACCESS_TOKEN = os.getenv("LINE_CHANNEL_ACCESS_TOKEN", "")

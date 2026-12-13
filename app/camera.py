@@ -10,7 +10,7 @@ import random
 from PIL import Image, ImageDraw
 
 from .booking import CONFIRMED, FIELD_NAMES, bookings_on, now
-from .config import CAMERA_DIR
+from .config import CAMERA_DIR, CAMERA_FIELD, CAMERA_SOURCE, PLAYING_MIN_PEOPLE
 from .slip import font
 
 W, H = 800, 480
@@ -37,7 +37,48 @@ def _draw_pitch(d: ImageDraw.ImageDraw) -> None:
     d.rectangle([W - 120, H // 2 - 90, W - 30, H // 2 + 90], outline=line, width=4)
 
 
+def _real_snapshot(field_id: int) -> dict | None:
+    """ดึงเฟรมจากวิดีโอตัวอย่าง (วนลูปตามเวลาจริง) -> YOLOv8 ตรวจคน -> วาดกรอบ
+    คืน None ถ้าใช้ไม่ได้ (ไม่มีไลบรารี/ไฟล์) ให้ snapshot() ใช้ภาพจำลองแทน"""
+    import cv2
+
+    from . import vision
+    if not vision.available():
+        return None
+    try:
+        cap = cv2.VideoCapture(CAMERA_SOURCE)
+        n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+        fps = cap.get(cv2.CAP_PROP_FPS) or 30
+        if n > 0:
+            cap.set(cv2.CAP_PROP_POS_FRAMES, int(now().timestamp() * fps) % n)
+        ok, frame = cap.read()
+        cap.release()
+        if not ok:
+            return None
+        dets = vision.detect_people(frame)
+    except Exception as exc:  # noqa: BLE001
+        import logging
+        logging.getLogger("camera").warning("YOLO camera failed: %s", exc)
+        return None
+    img = vision.draw(frame, dets)
+    scale = 960 / img.shape[1]
+    img = cv2.resize(img, None, fx=scale, fy=scale) if scale < 1 else img
+    t = now()
+    cv2.putText(img, f"CAM-{field_id:02d} {FIELD_NAMES[field_id]}  YOLOv8  people: {len(dets)}",
+                (12, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2, cv2.LINE_AA)
+    path = CAMERA_DIR / f"field{field_id}.jpg"
+    cv2.imwrite(str(path), img, [cv2.IMWRITE_JPEG_QUALITY, 85])
+    return {"field_id": field_id, "field_name": FIELD_NAMES[field_id], "people": len(dets),
+            "playing": len(dets) >= PLAYING_MIN_PEOPLE, "booking": current_booking(field_id),
+            "image_file": path.name, "version": t.strftime("%H%M%S"),
+            "taken_at": t.strftime("%H:%M"), "source": "yolo"}
+
+
 def snapshot(field_id: int) -> dict:
+    if CAMERA_SOURCE and field_id == CAMERA_FIELD:
+        real = _real_snapshot(field_id)
+        if real:
+            return real
     t = now()
     booking = current_booking(field_id)
     rng = random.Random(f"{field_id}-{t:%Y%m%d%H%M}")
