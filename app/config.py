@@ -23,7 +23,8 @@ _load_env()
 # เวลาไทย (UTC+7) ใช้ offset ตรง ๆ เพราะ Windows ไม่มีฐานข้อมูล timezone ในตัว
 TZ = timezone(timedelta(hours=7))
 
-DATA_DIR = BASE_DIR / "data"
+# DATA_DIR สลับได้ (เทสต์ใช้โฟลเดอร์ชั่วคราว จะได้ไม่แตะฐานข้อมูลและรูปสลิปจริง)
+DATA_DIR = Path(os.getenv("DATA_DIR", str(BASE_DIR / "data")))
 DB_PATH = Path(os.getenv("DB_PATH", str(DATA_DIR / "booking.db")))
 SLIP_DIR = DATA_DIR / "slips"
 CAMERA_DIR = DATA_DIR / "camera"

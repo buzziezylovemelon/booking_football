@@ -4,6 +4,7 @@
 """
 import re
 import threading
+from contextlib import asynccontextmanager
 from datetime import date, timedelta
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
@@ -20,7 +21,14 @@ from .config import (BASE_DIR, CAMERA_DIR, CLOSE_HOUR, DAY_RATE, FIELDS, NIGHT_R
                      RECEIVER_NAME, SLIP_DIR, VENUE_NAME)
 from .db import init_db
 
-app = FastAPI(title="Demo Arena — Smart Pitch Booking")
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    init_db()
+    threading.Thread(target=llm.warmup, daemon=True).start()
+    yield
+
+
+app = FastAPI(title="Demo Arena — Smart Pitch Booking", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 app.mount("/media/camera", StaticFiles(directory=CAMERA_DIR), name="camera")
 templates = Jinja2Templates(directory=BASE_DIR / "templates")
@@ -29,10 +37,6 @@ templates.env.globals.update(venue=VENUE_NAME, money=B.money, hhmm=B.hhmm, STATU
 MAX_UPLOAD = 6 * 1024 * 1024
 
 
-@app.on_event("startup")
-def _startup() -> None:
-    init_db()
-    threading.Thread(target=llm.warmup, daemon=True).start()
 
 
 def _get_booking_or_404(bid: str) -> dict:

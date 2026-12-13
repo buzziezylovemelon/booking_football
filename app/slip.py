@@ -72,31 +72,34 @@ def bank_lookup(data: dict) -> bool:
 
 
 # ======================= อ่าน QR =======================
+def _qr_variants(img):
+    """ภาพหลายแบบให้ตัวอ่าน QR ลอง (ตัวอ่านของ OpenCV พลาดบางลาย/บางขนาด)"""
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    yield img
+    yield gray
+    for f in (1.5, 2, 3, 0.75):
+        interp = cv2.INTER_AREA if f < 1 else cv2.INTER_CUBIC
+        yield cv2.resize(gray, None, fx=f, fy=f, interpolation=interp)
+    yield cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)[1]
+    yield cv2.copyMakeBorder(gray, 40, 40, 40, 40, cv2.BORDER_CONSTANT, value=255)
+
+
 def decode_qr(image_bytes: bytes) -> str | None:
     arr = np.frombuffer(image_bytes, np.uint8)
     img = cv2.imdecode(arr, cv2.IMREAD_COLOR)
     if img is None:
         return None
-    det = cv2.QRCodeDetector()
-    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-    variants = [img, gray,
-                cv2.resize(gray, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC),
-                cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)[1]]
-    for v in variants:
-        try:
-            data, _, _ = det.detectAndDecode(v)
-        except cv2.error:
-            data = ""
-        if data:
-            return data
-    try:
-        ok, decoded, _, _ = det.detectAndDecodeMulti(img)
-        if ok:
-            for d in decoded:
-                if d:
-                    return d
-    except cv2.error:
-        pass
+    detectors = [cv2.QRCodeDetector()]
+    if hasattr(cv2, "QRCodeDetectorAruco"):   # ตัวอ่านสำรอง จับบางลายที่ตัวแรกพลาด
+        detectors.append(cv2.QRCodeDetectorAruco())
+    for det in detectors:
+        for v in _qr_variants(img):
+            try:
+                data, _, _ = det.detectAndDecode(v)
+            except cv2.error:
+                data = ""
+            if data:
+                return data
     return None
 
 
@@ -366,8 +369,9 @@ def font(size: int, bold: bool = False):
     return ImageFont.load_default()
 
 
-def _qr_image(text: str, box: int = 6) -> Image.Image:
-    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=box, border=3)
+def _qr_image(text: str, box: int = 6, border: int = 4) -> Image.Image:
+    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=box,
+                       border=border)
     qr.add_data(text)
     qr.make(fit=True)
     return qr.make_image(fill_color="black", back_color="white").convert("RGB")
@@ -397,10 +401,12 @@ def render_slip(info: dict, payload: str | None) -> bytes:
     d.text((32, y + 162), info["ref"], font=font(22), fill=(30, 30, 30))
 
     if payload:
-        q = _qr_image(payload, box=5)
-        q = q.resize((260, 260), Image.NEAREST)
-        img.paste(q, (W - 260 - 28, H - 260 - 70))
-        d.text((W - 288, H - 62), "สแกนตรวจสอบสลิป", font=font(20), fill=(100, 100, 100))
+        # ห้ามย่อ/ขยายรูป QR: ช่องต้องกว้างเท่ากันทุกช่อง ไม่งั้นอ่านพลาดเป็นบางครั้ง
+        q = _qr_image(payload, box=3)
+        img.paste(q, (W - q.width - 28, H - q.height - 70))
+        cap, f20 = "สแกนตรวจสอบสลิป", font(20)
+        cx = W - 28 - q.width / 2 - d.textlength(cap, font=f20) / 2
+        d.text((cx, H - 62), cap, font=f20, fill=(100, 100, 100))
     d.text((32, H - 40), "สลิปทดสอบ (Demo) — ไม่ใช่เอกสารทางการเงินจริง",
            font=font(18), fill=(180, 60, 60))
     buf = io.BytesIO()

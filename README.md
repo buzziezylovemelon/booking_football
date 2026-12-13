@@ -16,6 +16,12 @@ python -m venv .venv
 .venv\Scripts\python -m uvicorn app.main:app --port 8000
 ```
 
+```powershell
+# 3) รันเทสต์ (ใช้ฐานข้อมูลชั่วคราว ไม่แตะข้อมูลจริง)
+.venv\Scripts\python -m pip install -r requirements-dev.txt
+.venv\Scripts\python -m pytest
+```
+
 - เว็บลูกค้า: http://localhost:8000 (จองเอง) · http://localhost:8000/chat (แชตแทน LINE)
 - เว็บแอดมิน: http://localhost:8000/admin
 - AI: ต้องเปิด Ollama และมีโมเดล `qwen2.5:3b` (`ollama pull qwen2.5:3b`) ถ้าไม่มี บอตยังตอบได้ด้วยกฎ
