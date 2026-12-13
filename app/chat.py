@@ -17,7 +17,7 @@ from datetime import date
 
 from . import booking as B
 from . import camera, llm, rag
-from .config import CLOSE_HOUR, FIELDS, HOLD_MINUTES, OPEN_HOUR
+from .config import AGENT_MODE, CLOSE_HOUR, FIELDS, HOLD_MINUTES, OPEN_HOUR
 from .nlp import Entities, extract, normalize
 
 log = logging.getLogger("chat")
@@ -38,7 +38,8 @@ KEYWORDS = {
               "เปิดกี่โมง", "ปิดกี่โมง", "เปิดถึง", "ปิดตอน", "เปิดวัน", "อยู่ที่ไหน", "ติดต่อ",
               "เบอร์โทร", "ฝนตก", "สนับแข้ง", "อาหาร", "ขนม", "ชดใช้", "มาก่อน", "เกินเวลา",
               "จองล่วงหน้า", "สลิปปลอม", "สิ่งอำนวย", "กี่สนาม", "ขนาดสนาม",
-              "วันหยุด", "เปิดไหม", "เปิดมั้ย", "เปิดทุกวัน", "ห้องอาบ", "ฝากของ"],
+              "วันหยุด", "เปิดไหม", "เปิดมั้ย", "เปิดทุกวัน", "ห้องอาบ", "ฝากของ",
+              "โอนเงิน", "ชำระเงิน", "จ่ายเงิน", "กี่นาที", "พร้อมเพย์"],
     "price": ["ราคา", "กี่บาท", "เท่าไหร่", "เท่าไร", "ค่าสนาม", "เรท", "เรต", "ค่าเช่า"],
     "book": ["จอง"],
     "availability": ["ว่าง", "เหลือ", "คิว", "ตาราง"],
@@ -104,6 +105,13 @@ def _lock_for(user_key: str) -> threading.Lock:
 
 def reset_session(user_key: str) -> None:
     _sessions.pop(user_key, None)
+    _last.pop(user_key, None)
+    if AGENT_MODE:
+        try:
+            from .agent import agent
+            agent.reset(user_key)
+        except ImportError:
+            pass
 
 
 # ---------------- helpers ----------------
@@ -181,14 +189,69 @@ def understand(msg: str, today: date, use_llm: bool = True) -> dict:
 
 
 # ---------------- entry point ----------------
+_last: dict[str, dict] = {}     # ข้อความล่าสุดของแต่ละคนตอบโดยใคร (ไว้ดู/ดีบัก)
+
+
+def last_route(user_key: str) -> dict:
+    return _last.get(user_key, {})
+
+
+_QUESTION = re.compile(r"ไหม|มั้ย|กี่|อะไร|ยังไง|อย่างไร|เท่าไ|หรือเปล่า|หรือยัง|ได้ป่าว|\?|ที่ไหน|ใคร|เมื่อไร")
+_FIELD_ANSWER = re.compile(r"\s*(?:ที่|สนาม)?\s*\d\s*(?:ครับ|ค่ะ)?\s*")
+
+
+def _use_agent(s: Session, msg: str) -> bool:
+    """ส่งให้ Agent เฉพาะคำถามเปิด ขั้นตอนจองที่ต้องแม่น 100% ให้บอตกฎทำ
+
+    บอตกฎ: คำสั่งชัด ๆ (ยกเลิก/ทักทาย), คำตอบของขั้นที่รออยู่ (ชื่อ/เลขสนาม/ยืนยัน),
+           "จองสนาม N" หรือ "จอง/ยืนยัน" ที่ต่อจากร่างเดิม
+    Agent: นอกนั้น รวมถึงคำถามใหม่ที่ลูกค้าถามแทรกระหว่างรอคำตอบ
+    """
+    if not AGENT_MODE:
+        return False
+    low = msg.lower().strip()
+    ent = extract(msg, B.today())
+    intents = detect_intents(msg, ent)
+    if intents and intents[0] in ("cancel", "greeting"):
+        return False
+    if _is_yes(low) and s.has_draft:
+        return False
+    asks = bool(_QUESTION.search(msg))
+    if s.awaiting == "confirm":
+        return low not in NO and (asks or bool(intents))
+    if s.awaiting == "name":
+        return asks or bool(intents) or ent.has_slot_info
+    if s.awaiting == "field":
+        return not _FIELD_ANSWER.fullmatch(normalize(msg))
+    if s.awaiting in ("date", "time"):
+        return asks and not ent.has_slot_info
+    if s.date and intents and intents[0] == "book" and ent.date is None and ent.start is None:
+        return False          # "จองสนาม 3" ต่อจากที่เพิ่งถามตารางว่าง
+    return True
+
+
 def handle(user_key: str, message: str, channel: str = "chat") -> list[dict]:
     message = (message or "").strip()
     if not message:
         return [text("พิมพ์ข้อความได้เลยครับ")]
     with _lock_for(user_key):
         s = _get_session(user_key)
+        t0 = time.perf_counter()
         try:
-            return _handle(s, user_key, message, channel)
+            if _use_agent(s, message):
+                from .agent import agent
+                r = agent.run(user_key, message)
+                if r is not None:
+                    _last[user_key] = {"route": "agent", "tools": r.used_tools,
+                                       "trace": r.trace, "note": r.note, "ms": r.ms}
+                    return r.messages
+                fallback = "agent ไม่มั่นใจ ส่งให้บอตกฎ"
+            else:
+                fallback = ""
+            out = _handle(s, user_key, message, channel)
+            _last[user_key] = {"route": "rules", "tools": [], "trace": [], "note": fallback,
+                               "ms": int((time.perf_counter() - t0) * 1000)}
+            return out
         except Exception:  # noqa: BLE001
             log.exception("chat error")
             return [text("ขออภัยครับ ระบบขัดข้องชั่วคราว ลองใหม่อีกครั้งนะครับ")]

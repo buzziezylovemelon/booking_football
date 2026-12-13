@@ -35,6 +35,7 @@
 <script>
 const log = document.getElementById("log");
 const user = window.UID;
+const DEBUG = new URLSearchParams(location.search).has("debug");
 const BOT_ICON = `{{ icon('spark') }}`;
 function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
 function linkify(s) {
@@ -70,6 +71,12 @@ async function send(text) {
     const j = await r.json();
     t.remove();
     j.messages.forEach(m => add(m));
+    if (DEBUG && j.meta) {   // เปิดด้วย /chat?debug=1 : ดูว่าใครตอบ เรียก tool อะไร ใช้เวลาเท่าไร
+      const who = j.meta.route === "agent" ? "AI Agent" : "บอตกฎ";
+      const tools = (j.meta.tools || []).join(", ");
+      add({type: "text", text: `${who}${tools ? " · " + tools : ""} · ${j.meta.ms} ms`
+                               + (j.meta.note ? ` · ${j.meta.note}` : "")}, "sys");
+    }
   } catch (e) {
     t.remove();
     add({type: "text", text: "ส่งข้อความไม่สำเร็จ ลองใหม่อีกครั้ง"}, "sys");

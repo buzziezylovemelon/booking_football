@@ -197,7 +197,12 @@ def _web_user(u: str) -> str:
 
 @app.post("/api/chat")
 def api_chat(body: ChatIn):
-    return {"messages": chat.handle(_web_user(body.user), body.message[:500], channel="chat")}
+    user = _web_user(body.user)
+    msgs = chat.handle(user, body.message[:500], channel="chat")
+    meta = chat.last_route(user)
+    return {"messages": msgs,
+            "meta": {"route": meta.get("route"), "tools": meta.get("tools", []),
+                     "ms": meta.get("ms"), "note": meta.get("note", "")}}
 
 
 @app.get("/api/chat/inbox")

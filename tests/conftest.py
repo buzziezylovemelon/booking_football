@@ -14,6 +14,7 @@ os.environ["DATA_DIR"] = _TMP
 os.environ["DB_PATH"] = str(Path(_TMP) / "test.db")
 os.environ["USE_LLM"] = "0"          # เทสต์ต้องให้ผลเหมือนเดิมทุกครั้ง ไม่พึ่ง Ollama
 os.environ["RAG_BACKEND"] = "ngram"  # เทสต์ทั่วไปไม่ต้องโหลดโมเดล; เทสต์ vector ระบุ backend เอง
+os.environ["AGENT_MODE"] = "0"       # เทสต์ที่ต้องการ Agent เปิดเองและใช้ Agent จำลอง
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import pytest  # noqa: E402

@@ -1,13 +1,13 @@
 """ทดลองคุยกับบอตผ่าน terminal (ใช้สมองเดียวกับที่จะต่อ LINE)
 
-รัน:  .venv\\Scripts\\python chat_cli.py
+รัน:  .venv\\Scripts\\python chat_cli.py            (ใส่ --debug เพื่อดูว่า Agent เรียก tool อะไร)
 คำสั่งพิเศษ: /reset = เริ่มคุยใหม่, /user ชื่อ = สลับเป็นลูกค้าอีกคน, /quit = ออก
 """
 import logging
 import sys
 
 from app import chat, llm, rag
-from app.config import CAMERA_DIR, OLLAMA_MODEL, PUBLIC_BASE_URL
+from app.config import AGENT_MODE, CAMERA_DIR, OLLAMA_MODEL, PUBLIC_BASE_URL
 from app.db import init_db
 
 
@@ -23,6 +23,7 @@ def show(msgs):
 
 
 def main():
+    debug = "--debug" in sys.argv
     for stream in (sys.stdout, sys.stdin):
         try:
             stream.reconfigure(encoding="utf-8")
@@ -36,7 +37,7 @@ def main():
     if llm.available():
         print(f"กำลังโหลดโมเดล {OLLAMA_MODEL} ... (ครั้งแรกอาจใช้เวลาสักครู่)")
         llm.warmup()
-        ai = f"เปิด ({OLLAMA_MODEL})"
+        ai = f"เปิด ({OLLAMA_MODEL}, Agent {'เปิด' if AGENT_MODE else 'ปิด'})"
     else:
         ai = "ปิด/ไม่พบ Ollama — ใช้กฎอย่างเดียว"
     print("=" * 60)
@@ -65,6 +66,12 @@ def main():
             print(f"   (ตอนนี้คุยในนาม {user})")
             continue
         show(chat.handle(user, msg, channel="chat"))
+        if debug:
+            r = chat.last_route(user)
+            print(f"   [{'AI Agent' if r.get('route') == 'agent' else 'บอตกฎ'} · {r.get('ms')} ms"
+                  + (f" · {r['note']}" if r.get("note") else "") + "]")
+            for t in r.get("trace", []):
+                print(f"   [เรียก {t['tool']}({t['args']})]")
 
 
 if __name__ == "__main__":

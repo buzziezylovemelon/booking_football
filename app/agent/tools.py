@@ -75,13 +75,29 @@ def datetime_hint(message: str, today: Date | None = None) -> str:
     return " | ".join(parts)
 
 
+def _remember(config, d, slot, field) -> None:
+    """จำสิ่งที่ลูกค้าถามไว้ในร่างการจอง (Session ของระบบเดิม)
+    ข้อความถัดไปอย่าง "จองสนาม 2" หรือ "ยืนยัน" จะต่อจากตรงนี้ได้ แม้ LLM ไม่เห็นประวัติแชต
+    d = None เมื่อลูกค้าไม่ได้บอกวัน -> ไม่เขียนทับวันที่เดิมในร่าง"""
+    if config is None:
+        return
+    s = chat._get_session(_user(config))
+    if d is not None:
+        s.date = d
+    if slot:
+        s.start, s.end = slot
+    if field:
+        s.field = field
+
+
 # ---------------- tools ----------------
 EXACT_SLOT_MAX = 3   # ช่วงสั้นกว่านี้ถือว่าลูกค้าถามช่วงจองจริง ("2 ทุ่มถึง 4 ทุ่มว่างไหม")
 
 
 @tool
 def get_availability(date: str | None = None, start: int | None = None, end: int | None = None,
-                     min_hours: int = 1, field: int | None = None) -> str:
+                     min_hours: int = 1, field: int | None = None,
+                     config: RunnableConfig = None) -> str:
     """ดูสนามว่าง. date = YYYY-MM-DD. start/end = ช่วงเวลาที่ลูกค้าสนใจ ชั่วโมง 8-24
     (ไม่ใส่ = ทั้งวัน). min_hours = ต้องว่างติดกันกี่ชั่วโมง. field = เลขสนาม 1-6 ใส่เฉพาะเมื่อ
     ลูกค้าระบุสนาม. ตัวอย่าง "พรุ่งนี้ 2 ทุ่มถึง 4 ทุ่มว่างไหม": get_availability(date="2026-12-12",
@@ -105,8 +121,10 @@ def get_availability(date: str | None = None, start: int | None = None, end: int
         raise ToolException(f"เวลาต้องอยู่ในช่วง {OPEN_HOUR}-{CLOSE_HOUR} และ start < end "
                             f"(ได้รับ start={start}, end={end})")
     fields = [field] if field else [f for f, _, _ in FIELDS]
+    exact = start is not None and hi - lo <= EXACT_SLOT_MAX and (min_hours == 1 or min_hours >= hi - lo)
+    _remember(config, d if date else None, (lo, hi) if exact else None, field)
 
-    if start is not None and hi - lo <= EXACT_SLOT_MAX and (min_hours == 1 or min_hours >= hi - lo):
+    if exact:
         # ถามช่วงจองเจาะจง -> สนามไหนว่างทั้งช่วง + ราคา
         if lo < first:
             return f"ช่วง {B.slot_text(lo, hi)} {B.th_date(d)} ผ่านไปแล้ว จองได้ตั้งแต่ {B.hhmm(first)}"
@@ -199,13 +217,18 @@ def prepare_booking(date: str | None = None, start: int | None = None, end: int 
     """เตรียมร่างการจอง (ยังไม่ล็อกคิว) แล้วสรุปให้ลูกค้ายืนยัน. ใส่เฉพาะค่าที่ลูกค้าบอก
     ที่ยังไม่รู้ (วัน เวลา สนาม ชื่อ) ระบบจะถามต่อเอง.
     ตัวอย่าง: prepare_booking(field=2, date="2026-12-12", start=20, end=22, name="บัส")"""
-    d = _date(date) if date else None
     if start is not None:
         end = end or start + 1
         _hours(start, end)
     _field(field)
     s = chat._get_session(_user(config))
-    s.date, s.start, s.end, s.field = d, start, end if start is not None else None, field
+    # เติมเฉพาะค่าที่ได้มาใหม่ ค่าที่ลูกค้าบอกไว้ก่อนหน้า (เช่น วัน/เวลาจากคำถามตารางว่าง) ยังอยู่
+    if date:
+        s.date = _date(date)
+    if start is not None:
+        s.start, s.end = start, end
+    if field is not None:
+        s.field = field
     if name and name.strip():
         s.name = chat._clean_name(name)
     return _texts(chat._progress(s))

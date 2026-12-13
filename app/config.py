@@ -38,6 +38,8 @@ OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434").rstrip("/")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
 USE_LLM = os.getenv("USE_LLM", "1") == "1"
 LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "60"))
+# 1 = ให้ LangChain Agent ตอบก่อน (บอตกฎรับช่วงเมื่อ Agent ไม่มั่นใจ) · 0 = ใช้บอตกฎอย่างเดียว
+AGENT_MODE = os.getenv("AGENT_MODE", "1") == "1"
 
 # ---- RAG (ค้นกฎสนาม) ----
 RAG_BACKEND = os.getenv("RAG_BACKEND", "vector")          # vector | ngram

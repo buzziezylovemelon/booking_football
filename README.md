@@ -61,6 +61,9 @@ terminal กับเว็บใช้ฐานข้อมูลเดีย�
 | บอตกฎ + LLM จำแนกเจตนา | 95.2% | 85.6% |
 | **Agent + บอตกฎรับช่วง** | **95.2%** | **90.4%** |
 
+แชตใช้ Agent เมื่อ `AGENT_MODE=1` (ค่าเริ่มต้น; ตั้งเป็น `0` เพื่อใช้บอตกฎอย่างเดียว) ดูว่าใครตอบและเรียก tool อะไรได้ที่
+`/chat?debug=1` หรือ `chat_cli.py --debug`
+
 ```powershell
 .venv\Scripts\python eval\run_eval.py --agent   # วัด Agent (ต้องเปิด Ollama, ~10 นาที)
 ```
