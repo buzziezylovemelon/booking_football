@@ -53,6 +53,18 @@ terminal กับเว็บใช้ฐานข้อมูลเดีย�
 | ngram (เดิม) | 78.1% | 90.6% |
 | embedding + ChromaDB | 84.4% | 93.8% |
 
+**Agent (LangChain + qwen2.5:3b):** วัดด้วยเกณฑ์เดียวกัน (เลือกทางถูก + วัน/เวลา/สนามถูก)
+
+| ระบบ | เลือกทางถูก | ถูกทุกช่อง |
+|---|---|---|
+| บอตกฎ (เริ่มต้น) | 90.4% | 80.8% |
+| บอตกฎ + LLM จำแนกเจตนา | 95.2% | 85.6% |
+| **Agent + บอตกฎรับช่วง** | **95.2%** | **90.4%** |
+
+```powershell
+.venv\Scripts\python eval\run_eval.py --agent   # วัด Agent (ต้องเปิด Ollama, ~10 นาที)
+```
+
 ## ขั้นตอนการจอง
 
 1. **ถามในแชต / เลือกในเว็บ** — "พรุ่งนี้หลัง 2 ทุ่มว่างไหม", "จองสนาม 3 เสาร์นี้ 19:00-21:00 ชื่อบัส"
@@ -75,6 +87,7 @@ terminal กับเว็บใช้ฐานข้อมูลเดีย�
 | `app/rag.py` + `knowledge/rules.md` | ค้นกฎสนาม (เลือกแบบ vector / ngram) |
 | `app/rag_vector.py` | embedding (PyTorch) + ChromaDB |
 | `app/agent/tools.py` | LangChain tools 6 ตัว ห่อฟังก์ชันของระบบให้ Agent เรียก |
+| `app/agent/agent.py` | LangChain Agent (qwen2.5:3b) + middleware ตรวจอาร์กิวเมนต์ + ตัวกันความผิดพลาด |
 | `app/slip.py` | ตรวจสลิป, สร้างสลิปทดสอบ, QR พร้อมเพย์ |
 | `app/camera.py` | กล้องจำลอง (จุดเสียบ YOLOv8 ภายหลัง) |
 | `app/notify.py` | แจ้งเตือนลูกค้า (จุดเสียบ LINE push ภายหลัง) |

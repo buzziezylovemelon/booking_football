@@ -503,12 +503,14 @@ def _price(s: Session, ent: Entities) -> list[dict]:
 
 
 def _rules(question: str) -> list[dict]:
-    hits = rag.search(question)
+    hits = rag.search(question, k=2)
     if not hits:
         return [text("ขออภัยครับ เรื่องนี้ไม่มีในข้อมูลของสนาม รบกวนสอบถามแอดมินโดยตรงที่ "
                      "081-234-5678 ครับ")]
-    answer = llm.answer_from_rules(question, hits)
-    if not answer:  # ไม่มี LLM -> ตอบด้วยเนื้อหากฎที่ค้นเจอตรง ๆ
+    answer = (llm.answer_from_rules(question, hits) or "").strip()
+    if len(answer) < 8 or answer.rstrip("?ครับ ") in question:
+        answer = ""     # ไม่มี LLM / LLM ทวนคำถามกลับมา -> ตอบด้วยเนื้อหากฎที่ค้นเจอตรง ๆ
+    if not answer:
         answer = f"{hits[0]['title']}\n{hits[0]['body']}"
     else:
         answer = f"{answer}\n(อ้างอิง: {hits[0]['title']})"

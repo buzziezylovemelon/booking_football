@@ -164,10 +164,13 @@ def parse_date(t: str, today: date) -> tuple[date | None, str]:
     m = re.search(rf"(?:วัน)?({_WD_RE})\s*(นี้|หน้า)?", t)
     if m:
         wd = _WEEKDAYS[m.group(1)]
-        delta = (wd - today.weekday()) % 7
-        d = today + timedelta(days=delta)
         if m.group(2) == "หน้า":
-            d += timedelta(days=7)
+            # "X หน้า" = วัน X ของสัปดาห์หน้า (สัปดาห์เริ่มวันจันทร์)
+            # เช่น วันศุกร์ที่ 11: จันทร์หน้า = 14, ศุกร์หน้า = 18, อาทิตย์หน้า = 20
+            next_monday = today + timedelta(days=7 - today.weekday())
+            d = next_monday + timedelta(days=wd)
+        else:
+            d = today + timedelta(days=(wd - today.weekday()) % 7)   # วัน X ที่จะถึง
         return d, cut(m)
 
     if re.search(r"สัปดาห์หน้า|อาทิตย์หน้า|เดือนหน้า", t):
@@ -182,8 +185,9 @@ _TIME_PATTERNS = [
     (r"(\d{1,2})\s*[:.]\s*(\d{2})\s*(?:น\.?|นาฬิกา)?", lambda m: int(m.group(1))),
     (r"(\d)\s*ทุ่ม", lambda m: 18 + int(m.group(1)) if 1 <= int(m.group(1)) <= 5 else None),
     (r"ตี\s*(\d)", lambda m: None),
-    (r"บ่าย\s*(\d{1,2})?\s*(?:โมง)?", lambda m: 12 + int(m.group(1) or 1)
-     if int(m.group(1) or 1) <= 5 else None),
+    (r"บ่ายโมง", lambda m: 13),
+    (r"บ่าย\s*(\d{1,2})\s*(?:โมง)?", lambda m: 12 + int(m.group(1))   # "ตอนบ่าย" เฉย ๆ = ช่วง
+     if int(m.group(1)) <= 5 else None),
     (r"เที่ยง(?:วัน)?", lambda m: 12),
     (r"(\d{1,2})\s*โมง\s*(เช้า|เย็น)?", lambda m: _mong(int(m.group(1)), m.group(2))),
     (r"(\d{1,2})\s*(?:น\.|นาฬิกา)", lambda m: int(m.group(1))),

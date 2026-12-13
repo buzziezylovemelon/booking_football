@@ -70,6 +70,11 @@ def test_bad_args_return_message_not_crash(args, msg):
     assert isinstance(out, str) and msg in out
 
 
+def test_availability_without_date_shows_today_and_says_so():
+    out = T.get_availability.invoke({"start": 22, "end": 24})
+    assert "ไม่ได้ระบุวัน" in out
+
+
 def test_past_date_is_closed():
     out = T.get_availability.invoke({"date": future(-1).isoformat()})
     assert "ปิดรับจอง" in out

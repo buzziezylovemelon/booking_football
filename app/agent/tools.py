@@ -76,42 +76,64 @@ def datetime_hint(message: str, today: Date | None = None) -> str:
 
 
 # ---------------- tools ----------------
+EXACT_SLOT_MAX = 3   # ช่วงสั้นกว่านี้ถือว่าลูกค้าถามช่วงจองจริง ("2 ทุ่มถึง 4 ทุ่มว่างไหม")
+
+
 @tool
-def get_availability(date: str, start: int | None = None, end: int | None = None,
+def get_availability(date: str | None = None, start: int | None = None, end: int | None = None,
                      min_hours: int = 1, field: int | None = None) -> str:
-    """ดูสนามว่าง. date = YYYY-MM-DD. start/end = ชั่วโมง 8-24 (ไม่ใส่ = ดูทั้งวัน).
-    min_hours = ต้องว่างติดกันกี่ชั่วโมง. field = เลขสนาม 1-6 (ไม่ใส่ = ทุกสนาม).
-    ตัวอย่าง: get_availability(date="2026-12-12", start=20, end=22)"""
-    d = _date(date)
+    """ดูสนามว่าง. date = YYYY-MM-DD. start/end = ช่วงเวลาที่ลูกค้าสนใจ ชั่วโมง 8-24
+    (ไม่ใส่ = ทั้งวัน). min_hours = ต้องว่างติดกันกี่ชั่วโมง. field = เลขสนาม 1-6 ใส่เฉพาะเมื่อ
+    ลูกค้าระบุสนาม. ตัวอย่าง "พรุ่งนี้ 2 ทุ่มถึง 4 ทุ่มว่างไหม": get_availability(date="2026-12-12",
+    start=20, end=22). ตัวอย่าง "หลัง 2 ทุ่มว่างติดกัน 2 ชม.": get_availability(date="2026-12-12",
+    start=20, end=24, min_hours=2)"""
+    note = ""
+    if date:
+        d = _date(date)
+    else:                       # ลูกค้าไม่ได้บอกวัน -> แสดงวันนี้ และบอกให้รู้
+        d = B.today()
+        note = "(ไม่ได้ระบุวัน ขอแสดงของวันนี้นะครับ)\n"
     _field(field)
-    if B.first_bookable_hour(d) is None:
-        return f"{B.th_date(d)} ปิดรับจองแล้ว (วันผ่านไปแล้วหรือเลยเวลาปิด)"
-    if start is not None:
-        end = end or start + max(1, min_hours)
-        _hours(start, end)
-        try:
-            B.validate_request(d, start, end)
-        except B.BookingError as e:
-            return f"จองช่วงนี้ไม่ได้: {e}"
-        free = B.free_fields_for(d, start, end)
-        when = f"{B.th_date(d)} {B.slot_text(start, end)}"
-        price = chat._price_text(start, end)
-        if field is not None:
-            if field in free:
-                return f"{B.FIELD_NAMES[field]} ว่าง {when} | ราคา {price}"
-            return (f"{B.FIELD_NAMES[field]} ไม่ว่าง {when}\n"
-                    + chat._alternatives(d, start, end, field))
-        if not free:
-            return f"เต็มทุกสนาม {when}\n" + chat._alternatives(d, start, end, None)
-        return (f"ว่าง {when}: " + ", ".join(B.FIELD_NAMES[f] for f in free)
-                + f" | ราคา {price}")
-    lo, hi = OPEN_HOUR, CLOSE_HOUR
-    blocks = B.free_blocks(d, lo, hi, max(1, min_hours))
+    first = B.first_bookable_hour(d)
+    if first is None:
+        return note + f"{B.th_date(d)} ปิดรับจองแล้ว (วันผ่านไปแล้วหรือเลยเวลาปิด)"
+    min_hours = max(1, min_hours or 1)
+    if start is not None and end is None:
+        end = min(CLOSE_HOUR, start + min_hours)
+    lo, hi = (start, end) if start is not None else (OPEN_HOUR, end or CLOSE_HOUR)
+    if not (OPEN_HOUR <= lo < hi <= CLOSE_HOUR):
+        raise ToolException(f"เวลาต้องอยู่ในช่วง {OPEN_HOUR}-{CLOSE_HOUR} และ start < end "
+                            f"(ได้รับ start={start}, end={end})")
     fields = [field] if field else [f for f, _, _ in FIELDS]
-    lines = [f"ช่วงว่าง {B.th_date(d)}" + (f" (ติดกันอย่างน้อย {min_hours} ชม.)"
-                                            if min_hours > 1 else "")]
+
+    if start is not None and hi - lo <= EXACT_SLOT_MAX and (min_hours == 1 or min_hours >= hi - lo):
+        # ถามช่วงจองเจาะจง -> สนามไหนว่างทั้งช่วง + ราคา
+        if lo < first:
+            return f"ช่วง {B.slot_text(lo, hi)} {B.th_date(d)} ผ่านไปแล้ว จองได้ตั้งแต่ {B.hhmm(first)}"
+        free = [f for f in B.free_fields_for(d, lo, hi) if f in fields]
+        when = f"{B.th_date(d)} {B.slot_text(lo, hi)}"
+        price = chat._price_text(lo, hi)
+        if field is not None:
+            if free:
+                return f"{B.FIELD_NAMES[field]} ว่าง {when} ราคา {price}"
+            return f"{B.FIELD_NAMES[field]} ไม่ว่าง {when}\n" + chat._alternatives(d, lo, hi, field)
+        if not free:
+            return f"เต็มทุกสนาม {when}\n" + chat._alternatives(d, lo, hi, None)
+        return (note + f"ว่าง {when}: " + ", ".join(B.FIELD_NAMES[f] for f in free) + f"\nราคา {price}"
+                + "\nสนใจจองพิมพ์บอกสนามได้เลยครับ เช่น \"จองสนาม " + str(free[0]) + "\"")
+
+    # ถามกว้าง ๆ -> ช่วงว่างของแต่ละสนามภายในกรอบเวลา
+    blocks = B.free_blocks(d, lo, hi, min_hours)
+    head = f"สนามว่าง {B.th_date(d)}"
+    if (lo, hi) != (OPEN_HOUR, CLOSE_HOUR):
+        head += f" ช่วง {B.hhmm(lo)}–{B.hhmm(hi)}"
+    if min_hours > 1:
+        head += f" (ว่างติดกันอย่างน้อย {min_hours} ชม.)"
+    lines = [note + head]
+    if d == B.today() and first > lo:
+        lines.append(f"(วันนี้จองได้ตั้งแต่ {B.hhmm(first)})")
     for f in fields:
-        lines.append(f"{B.FIELD_NAMES[f]}: " + (chat._fmt_ranges(blocks[f]) or "เต็ม"))
+        lines.append(f"{B.FIELD_NAMES[f]}: " + (chat._fmt_ranges(blocks[f]) or "ไม่ว่าง"))
     lines.append(B.rate_card().replace("\n", " | "))
     return "\n".join(lines)
 
@@ -127,16 +149,21 @@ def search_rules(question: str) -> str:
 
 
 @tool
-def quote_price(start: int, end: int) -> str:
-    """คิดค่าสนามตามช่วงเวลา start-end (ชั่วโมง 8-24). ก่อน 18:00 = 500 บาท/ชม.,
-    ตั้งแต่ 18:00 = 700 บาท/ชม. ตัวอย่าง: quote_price(start=17, end=19)"""
+def quote_price(start: int | None = None, end: int | None = None) -> str:
+    """ราคาค่าสนาม. ใส่ start/end (ชั่วโมง 8-24) เมื่อลูกค้าบอกช่วงเวลา ไม่บอกไม่ต้องใส่.
+    ตัวอย่าง: quote_price(start=17, end=19)"""
+    if start is None:
+        return ("อัตราค่าสนาม (ทุกสนาม หญ้าเทียม 7 คน)\n" + B.rate_card()
+                + "\nตัวอย่าง: 17:00–19:00 = 500 + 700 = 1,200 บาท")
+    end = end or start + 1
     _hours(start, end)
     return f"{B.slot_text(start, end)}: {chat._price_text(start, end)}"
 
 
 @tool(response_format="content_and_artifact")
 def check_camera(field: int | None = None) -> tuple[str, list[dict]]:
-    """ดูกล้องว่าตอนนี้มีคนเล่นอยู่ไหม. field = เลขสนาม 1-6 (ไม่ใส่ = สรุปทุกสนาม).
+    """ดูกล้อง/ส่องสนาม/ดูภาพสด ว่าตอนนี้มีคนเล่นอยู่ไหม คนเยอะไหม.
+    field = เลขสนาม 1-6 (ไม่ใส่ = สรุปทุกสนาม).
     ตัวอย่าง: check_camera(field=1)"""
     _field(field)
     if field is None:
@@ -166,16 +193,19 @@ def check_booking_status(booking_id: str | None = None,
 
 
 @tool
-def prepare_booking(field: int, date: str, start: int, end: int, name: str | None = None,
+def prepare_booking(date: str | None = None, start: int | None = None, end: int | None = None,
+                    field: int | None = None, name: str | None = None,
                     config: RunnableConfig = None) -> str:
-    """เตรียมร่างการจอง (ยังไม่ล็อกคิว) แล้วสรุปให้ลูกค้ายืนยัน. ต้องรู้สนาม วัน เวลา ครบ.
-    name = ชื่อผู้จอง (ถ้ายังไม่รู้ไม่ต้องใส่ ระบบจะถามเอง).
+    """เตรียมร่างการจอง (ยังไม่ล็อกคิว) แล้วสรุปให้ลูกค้ายืนยัน. ใส่เฉพาะค่าที่ลูกค้าบอก
+    ที่ยังไม่รู้ (วัน เวลา สนาม ชื่อ) ระบบจะถามต่อเอง.
     ตัวอย่าง: prepare_booking(field=2, date="2026-12-12", start=20, end=22, name="บัส")"""
-    d = _date(date)
-    _hours(start, end)
+    d = _date(date) if date else None
+    if start is not None:
+        end = end or start + 1
+        _hours(start, end)
     _field(field)
     s = chat._get_session(_user(config))
-    s.date, s.start, s.end, s.field = d, start, end, field
+    s.date, s.start, s.end, s.field = d, start, end if start is not None else None, field
     if name and name.strip():
         s.name = chat._clean_name(name)
     return _texts(chat._progress(s))
@@ -184,6 +214,9 @@ def prepare_booking(field: int, date: str, start: int, end: int, name: str | Non
 ALL_TOOLS = [get_availability, search_rules, quote_price, check_camera, check_booking_status,
              prepare_booking]
 
-for _t in ALL_TOOLS:   # ส่งข้อผิดพลาดกลับเป็นข้อความให้ LLM แก้เอง แทนการ crash
-    _t.handle_tool_error = True
+for _t in ALL_TOOLS:
+    _t.handle_tool_error = True        # ข้อผิดพลาดกลับเป็นข้อความ ไม่ crash
     _t.handle_validation_error = True
+    # ผลของ tool เขียนเป็นภาษาคนพร้อมตัวเลขที่ถูกต้องอยู่แล้ว -> ตอบลูกค้าตรง ๆ
+    # ไม่ให้โมเดล 3B เรียบเรียงรอบสอง (วัดแล้วมักทำข้อมูลหาย/แต่งเพิ่ม และเสียเวลาอีกรอบ)
+    _t.return_direct = True

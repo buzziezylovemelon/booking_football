@@ -11,6 +11,9 @@ TODAY = date(2026, 12, 11)  # วันศุกร์
 @pytest.mark.parametrize("text, exp_date, exp_start, exp_end", [
     ("วันที่ 7 เดือน 12 ว่างไหม", date(2027, 12, 7), None, None),   # ผ่านไปแล้วปีนี้ -> ปีหน้า
     ("ศุกร์หน้า 2 ทุ่มว่างไหม", date(2026, 12, 18), 20, None),
+    ("วันจันทร์หน้าว่างไหม", date(2026, 12, 14), None, None),      # สัปดาห์หน้า ไม่ใช่อีก 10 วัน
+    ("พฤหัสหน้า 6 โมงเย็น", date(2026, 12, 17), 18, None),
+    ("อาทิตย์หน้า", date(2026, 12, 20), None, None),
     ("เสาร์นี้มีสนามไหนว่างบ้าง กี่โมง", date(2026, 12, 12), None, None),
     ("จองสนาม 3 พรุ่งนี้ 19:00-21:00 ชื่อบัส", date(2026, 12, 12), 19, 21),
     ("จองสนามสอง สองทุ่มถึงสี่ทุ่ม", None, 20, 22),
@@ -45,6 +48,9 @@ def test_window_before_and_weekday():
 
 def test_period_word():
     assert extract("คืนนี้ว่างไหม", TODAY).window == (18, 24)
+    e = extract("มีสนามว่างตอนบ่ายวันอาทิตย์ไหม", TODAY)
+    assert e.start is None and e.window == (12, 17)
+    assert extract("บ่ายโมงว่างไหม", TODAY).start == 13
 
 
 def test_field_name_phone():

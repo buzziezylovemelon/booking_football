@@ -20,11 +20,14 @@ def available() -> bool:
     if time.time() - _status["checked"] < 30 and _status["ok"] is not None:
         return _status["ok"]
     try:
-        r = httpx.get(f"{OLLAMA_URL}/api/tags", timeout=2)
+        r = httpx.get(f"{OLLAMA_URL}/api/tags", timeout=5)
         names = [m["name"] for m in r.json().get("models", [])]
         _status["ok"] = any(n == OLLAMA_MODEL or n.startswith(OLLAMA_MODEL + ":") for n in names)
         if not _status["ok"]:
             log.warning("Ollama ทำงานแต่ไม่มีโมเดล %s (ollama pull %s)", OLLAMA_MODEL, OLLAMA_MODEL)
+    except httpx.TimeoutException:
+        # ตอบช้าเพราะกำลังประมวลผลคำถามอื่นอยู่ ไม่ใช่ปิด -> คงสถานะเดิมถ้าเคยใช้ได้
+        _status["ok"] = bool(_status["ok"])
     except Exception:
         _status["ok"] = False
     _status["checked"] = time.time()
@@ -78,15 +81,26 @@ def classify_intent(text: str) -> str | None:
 
 
 def answer_from_rules(question: str, snippets: list[dict]) -> str | None:
-    context = "\n\n".join(f"[{s['title']}]\n{s['body']}" for s in snippets)
+    """ตอบคำถามเรื่องกฎจากข้อความที่ RAG ค้นมา
+
+    เดิมโมเดล 3B ตอบ "ต้องสอบถามแอดมิน" บ่อยทั้งที่ข้อมูลมีคำตอบ เพราะ prompt เปิดทางหนีไว้กว้าง
+    แก้โดย: บอกว่าข้อมูลถูกค้นมาตรงคำถามแล้ว, ให้ตอบ ได้/ไม่ได้ ก่อน, ใส่ตัวอย่าง 1 ข้อ,
+    และวางข้อมูลไว้ใน user message ใกล้คำถาม (โมเดลเล็กใช้บริบทใกล้ ๆ ได้ดีกว่า)
+    """
+    context = "\n".join(f"[{s['title']}] {s['body']}" for s in snippets)
     system = (
-        "คุณคือแอดมินสนามฟุตบอล Demo Arena ตอบลูกค้าเป็นภาษาไทย สุภาพ กระชับ 1-3 ประโยค "
-        "ลงท้ายด้วย 'ครับ' ใช้เฉพาะข้อมูลในเอกสารด้านล่างเท่านั้น "
-        "ถ้าเอกสารไม่มีคำตอบ ให้ตอบว่า 'ขออภัยครับ เรื่องนี้ต้องสอบถามแอดมินโดยตรงที่ 081-234-5678'\n\n"
-        f"เอกสาร:\n{context}"
+        "คุณคือแอดมินสนามฟุตบอล Demo Arena ตอบลูกค้าภาษาไทย 1-2 ประโยค สุภาพ ลงท้ายด้วย ครับ "
+        "ไม่ใช้อิโมจิ ข้อมูลกฎสนามที่ให้มาค้นมาตรงกับคำถามแล้ว ให้ตอบจากข้อมูลนั้นตรง ๆ "
+        "ถ้าลูกค้าถามว่าทำได้ไหม ให้ตอบ ได้ หรือ ไม่ได้ ก่อน แล้วบอกเหตุผลสั้น ๆ "
+        "ห้ามแต่งข้อมูลที่ไม่มีในข้อมูล\n\n"
+        "ตัวอย่าง\n"
+        "ข้อมูล: [ข้อห้ามในสนาม] ห้ามสูบบุหรี่และบุหรี่ไฟฟ้าในพื้นที่สนาม\n"
+        "คำถาม: สูบบุหรี่ได้ไหม\n"
+        "คำตอบ: สูบบุหรี่ไม่ได้ครับ ทางสนามห้ามสูบบุหรี่และบุหรี่ไฟฟ้าในพื้นที่สนามครับ"
     )
-    return chat([{"role": "system", "content": system}, {"role": "user", "content": question}],
-                max_tokens=220, temperature=0.1)
+    user = f"ข้อมูล: {context}\nคำถาม: {question}\nคำตอบ:"
+    return chat([{"role": "system", "content": system}, {"role": "user", "content": user}],
+                max_tokens=160, temperature=0)
 
 
 def small_talk(text: str) -> str | None:
