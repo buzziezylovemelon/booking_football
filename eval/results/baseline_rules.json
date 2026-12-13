@@ -1,0 +1,4386 @@
+{
+ "meta": {
+  "time": "2026-12-14 01:02",
+  "commit": "4407213",
+  "mode": "rules only",
+  "rag_backend": "ngram",
+  "today": "2026-12-11"
+ },
+ "understanding": {
+  "n": 104,
+  "intent_acc": 0.8846153846153846,
+  "exact_acc": 0.7884615384615384,
+  "slot_acc": {
+   "date": 0.9047619047619048,
+   "start": 0.9365079365079365,
+   "end": 0.9682539682539683,
+   "field": 0.9848484848484849,
+   "window": 1.0,
+   "duration": 1.0
+  },
+  "slot_n": {
+   "date": 63,
+   "start": 63,
+   "end": 63,
+   "field": 66,
+   "window": 10,
+   "duration": 5
+  },
+  "multi_intent_acc": 1.0,
+  "by_tag": {
+   "ambiguous": {
+    "acc": 0.5,
+    "n": 2
+   },
+   "buddhist_year": {
+    "acc": 1.0,
+    "n": 1
+   },
+   "camera": {
+    "acc": 0.8333333333333334,
+    "n": 6
+   },
+   "cancel": {
+    "acc": 1.0,
+    "n": 3
+   },
+   "colloquial": {
+    "acc": 0.2857142857142857,
+    "n": 7
+   },
+   "date_absolute": {
+    "acc": 1.0,
+    "n": 8
+   },
+   "date_relative": {
+    "acc": 1.0,
+    "n": 7
+   },
+   "duration": {
+    "acc": 1.0,
+    "n": 6
+   },
+   "english_mix": {
+    "acc": 0.0,
+    "n": 2
+   },
+   "greeting": {
+    "acc": 1.0,
+    "n": 3
+   },
+   "multi_intent": {
+    "acc": 1.0,
+    "n": 2
+   },
+   "other": {
+    "acc": 0.3333333333333333,
+    "n": 3
+   },
+   "price": {
+    "acc": 0.875,
+    "n": 8
+   },
+   "rules": {
+    "acc": 0.7619047619047619,
+    "n": 21
+   },
+   "semantic": {
+    "acc": 0.0,
+    "n": 5
+   },
+   "short": {
+    "acc": 1.0,
+    "n": 1
+   },
+   "status": {
+    "acc": 0.8,
+    "n": 5
+   },
+   "thai_number": {
+    "acc": 0.7142857142857143,
+    "n": 7
+   },
+   "time_numeric": {
+    "acc": 1.0,
+    "n": 5
+   },
+   "time_thai": {
+    "acc": 0.7857142857142857,
+    "n": 14
+   },
+   "typo": {
+    "acc": 0.0,
+    "n": 2
+   },
+   "weekday_next": {
+    "acc": 0.5714285714285714,
+    "n": 7
+   },
+   "weekday_this": {
+    "acc": 0.8333333333333334,
+    "n": 6
+   },
+   "window": {
+    "acc": 0.8888888888888888,
+    "n": 9
+   }
+  },
+  "by_intent": {
+   "availability": {
+    "acc": 1.0,
+    "n": 30
+   },
+   "book": {
+    "acc": 0.92,
+    "n": 25
+   },
+   "camera": {
+    "acc": 0.8333333333333334,
+    "n": 6
+   },
+   "cancel": {
+    "acc": 1.0,
+    "n": 3
+   },
+   "greeting": {
+    "acc": 1.0,
+    "n": 3
+   },
+   "other": {
+    "acc": 0.3333333333333333,
+    "n": 3
+   },
+   "price": {
+    "acc": 0.875,
+    "n": 8
+   },
+   "rules": {
+    "acc": 0.7619047619047619,
+    "n": 21
+   },
+   "status": {
+    "acc": 0.8,
+    "n": 5
+   }
+  },
+  "confusion": {
+   "rules -> other": 5,
+   "book -> availability": 2,
+   "other -> availability": 2,
+   "price -> other": 1,
+   "camera -> availability": 1,
+   "status -> other": 1
+  },
+  "source": {
+   "rules": 96,
+   "none": 8
+  },
+  "latency_ms": {
+   "median": 0.1,
+   "p95": 0.1,
+   "max": 3.4
+  },
+  "rows": [
+   {
+    "id": "a01",
+    "text": "พรุ่งนี้มีสนามไหนว่างบ้าง",
+    "tags": [
+     "date_relative"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-12",
+     "start": null,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 3.4
+   },
+   {
+    "id": "a02",
+    "text": "วันนี้ว่างไหมครับ",
+    "tags": [
+     "date_relative"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-11",
+     "start": null,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-11",
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "a03",
+    "text": "เสาร์นี้มีสนามว่างไหม",
+    "tags": [
+     "weekday_this"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-12",
+     "start": null,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.2
+   },
+   {
+    "id": "a04",
+    "text": "ศุกร์หน้า 2 ทุ่มว่างไหม",
+    "tags": [
+     "weekday_next",
+     "time_thai"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-18",
+     "start": 20,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-18",
+     "start": 20,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "a05",
+    "text": "เสาร์หน้าช่วงเย็นมีคิวไหม",
+    "tags": [
+     "weekday_next",
+     "window"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-19",
+     "start": null,
+     "end": null,
+     "field": null,
+     "window": [
+      17,
+      20
+     ]
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-19",
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": [
+      17,
+      20
+     ]
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true,
+     "window": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "a06",
+    "text": "วันจันทร์หน้าว่างกี่โมงบ้าง",
+    "tags": [
+     "weekday_next"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-14",
+     "start": null,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-21",
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": false,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": false,
+    "ms": 0.1
+   },
+   {
+    "id": "a07",
+    "text": "พฤหัสหน้า 6 โมงเย็นว่างไหม",
+    "tags": [
+     "weekday_next",
+     "time_thai"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-17",
+     "start": 18,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-24",
+     "start": 18,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": [
+      17,
+      20
+     ]
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": false,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": false,
+    "ms": 0.1
+   },
+   {
+    "id": "a08",
+    "text": "มะรืนนี้หลัง 2 ทุ่มว่างไหม",
+    "tags": [
+     "date_relative",
+     "window"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-13",
+     "start": null,
+     "end": null,
+     "field": null,
+     "window": [
+      20,
+      24
+     ]
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-13",
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": [
+      20,
+      24
+     ]
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true,
+     "window": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "a09",
+    "text": "พรุ่งนี้หลัง 2 ทุ่ม มีสนามไหนว่างติดกัน 2 ชั่วโมง",
+    "tags": [
+     "window",
+     "duration"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-12",
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": 2,
+     "window": [
+      20,
+      24
+     ]
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": 2,
+     "window": [
+      20,
+      24
+     ]
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true,
+     "duration": true,
+     "window": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "a10",
+    "text": "วันที่ 20 ธันวา สนาม 5 ว่างไหม",
+    "tags": [
+     "date_absolute"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-20",
+     "start": null,
+     "end": null,
+     "field": 5
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-20",
+     "start": null,
+     "end": null,
+     "field": 5,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "a11",
+    "text": "20/12 ช่วงเช้ามีสนามว่างไหม",
+    "tags": [
+     "date_absolute",
+     "window"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-20",
+     "start": null,
+     "end": null,
+     "field": null,
+     "window": [
+      8,
+      12
+     ]
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-20",
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": [
+      8,
+      12
+     ]
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true,
+     "window": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "a12",
+    "text": "25 ธ.ค. 1 ทุ่มถึง 3 ทุ่ม ว่างไหม",
+    "tags": [
+     "date_absolute",
+     "time_thai"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-25",
+     "start": 19,
+     "end": 21,
+     "field": null
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-25",
+     "start": 19,
+     "end": 21,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "a13",
+    "text": "วันที่ 3 เดือนหน้าว่างไหม",
+    "tags": [
+     "date_absolute"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2027-01-03",
+     "start": null,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2027-01-03",
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "a14",
+    "text": "1 ม.ค. มีสนามว่างไหม",
+    "tags": [
+     "date_absolute"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2027-01-01",
+     "start": null,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2027-01-01",
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.0
+   },
+   {
+    "id": "a15",
+    "text": "คืนนี้ยังมีสนามว่างไหม",
+    "tags": [
+     "date_relative",
+     "window"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-11",
+     "start": null,
+     "end": null,
+     "field": null,
+     "window": [
+      18,
+      24
+     ]
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-11",
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": [
+      18,
+      24
+     ]
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true,
+     "window": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "a16",
+    "text": "พรุ่งนี้ก่อนเที่ยงมีว่างไหม",
+    "tags": [
+     "window"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-12",
+     "start": null,
+     "end": null,
+     "field": null,
+     "window": [
+      8,
+      12
+     ]
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": [
+      8,
+      12
+     ]
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true,
+     "window": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "a17",
+    "text": "มีสนามว่างตอนบ่ายวันอาทิตย์ไหม",
+    "tags": [
+     "weekday_this",
+     "window"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-13",
+     "start": null,
+     "end": null,
+     "field": null,
+     "window": [
+      12,
+      17
+     ]
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-13",
+     "start": 13,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": [
+      12,
+      17
+     ]
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": false,
+     "end": true,
+     "field": true,
+     "window": true
+    },
+    "exact": false,
+    "ms": 0.1
+   },
+   {
+    "id": "a18",
+    "text": "สนาม 3 พรุ่งนี้ว่างกี่โมงบ้าง",
+    "tags": [
+     "date_relative"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-12",
+     "start": null,
+     "end": null,
+     "field": 3
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": null,
+     "end": null,
+     "field": 3,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "a19",
+    "text": "พรุ่งนี้ 19:00-21:00 สนามไหนว่าง",
+    "tags": [
+     "time_numeric"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-12",
+     "start": 19,
+     "end": 21,
+     "field": null
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": 19,
+     "end": 21,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "a20",
+    "text": "เช็คคิวพรุ่งนี้สองทุ่มให้หน่อย",
+    "tags": [
+     "time_thai",
+     "thai_number"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-12",
+     "start": 20,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": 20,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "a21",
+    "text": "ขอดูตารางวันเสาร์หน่อย",
+    "tags": [
+     "weekday_this"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-12",
+     "start": null,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "a22",
+    "text": "พรุ่งนี้ 8pm ว่างไหม",
+    "tags": [
+     "english_mix"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-12",
+     "start": 20,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": false,
+     "end": true,
+     "field": true
+    },
+    "exact": false,
+    "ms": 0.1
+   },
+   {
+    "id": "a23",
+    "text": "พุ่งนี้ว่างไหม",
+    "tags": [
+     "typo"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-12",
+     "start": null,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": false,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": false,
+    "ms": 0.3
+   },
+   {
+    "id": "a24",
+    "text": "วันคริสต์มาสมีสนามว่างไหม",
+    "tags": [
+     "colloquial"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-25",
+     "start": null,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": false,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": false,
+    "ms": 0.1
+   },
+   {
+    "id": "a25",
+    "text": "สัปดาห์หน้ามีวันไหนว่างบ้าง",
+    "tags": [
+     "ambiguous"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "a26",
+    "text": "ตอนนี้มีสนามว่างไหม",
+    "tags": [
+     "date_relative"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-11",
+     "start": null,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-11",
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.0
+   },
+   {
+    "id": "a27",
+    "text": "หกโมงถึงแปดโมงเย็นพรุ่งนี้ว่างไหม",
+    "tags": [
+     "time_thai",
+     "thai_number"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-12",
+     "start": 18,
+     "end": 20,
+     "field": null
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": 18,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": [
+      17,
+      20
+     ]
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": false,
+     "field": true
+    },
+    "exact": false,
+    "ms": 0.1
+   },
+   {
+    "id": "a28",
+    "text": "พรุ่งนี้ 4 โมงเย็นว่างไหม",
+    "tags": [
+     "time_thai"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [],
+     "date": "2026-12-12",
+     "start": 16,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": 16,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": [
+      17,
+      20
+     ]
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "b01",
+    "text": "จองสนาม 2 พรุ่งนี้ 2 ทุ่ม",
+    "tags": [
+     "time_thai"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": "2026-12-12",
+     "start": 20,
+     "end": null,
+     "field": 2
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": 20,
+     "end": null,
+     "field": 2,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "b02",
+    "text": "จองสนาม 3 พรุ่งนี้ 19:00-21:00 ชื่อบัส",
+    "tags": [
+     "time_numeric"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": "2026-12-12",
+     "start": 19,
+     "end": 21,
+     "field": 3
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": 19,
+     "end": 21,
+     "field": 3,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "b03",
+    "text": "ขอจองสนามสอง สองทุ่มถึงสี่ทุ่ม",
+    "tags": [
+     "time_thai",
+     "thai_number"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": null,
+     "start": 20,
+     "end": 22,
+     "field": 2
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": 20,
+     "end": 22,
+     "field": 2,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "b04",
+    "text": "อยากจองเสาร์หน้า 6 โมงเย็น 2 ชั่วโมง",
+    "tags": [
+     "weekday_next",
+     "duration"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": "2026-12-19",
+     "start": 18,
+     "end": 20,
+     "field": null,
+     "duration": 2
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": "2026-12-19",
+     "start": 18,
+     "end": 20,
+     "field": null,
+     "duration": 2,
+     "window": [
+      17,
+      20
+     ]
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true,
+     "duration": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "b05",
+    "text": "จองวันที่ 15 ธ.ค. บ่าย 3 โมง 2 ชม",
+    "tags": [
+     "date_absolute",
+     "duration"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": "2026-12-15",
+     "start": 15,
+     "end": 17,
+     "field": null
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": "2026-12-15",
+     "start": 15,
+     "end": 17,
+     "field": null,
+     "duration": 2,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "b06",
+    "text": "จอง 20/12 18-20",
+    "tags": [
+     "date_absolute",
+     "time_numeric"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": "2026-12-20",
+     "start": 18,
+     "end": 20,
+     "field": null
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": "2026-12-20",
+     "start": 18,
+     "end": 20,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.0
+   },
+   {
+    "id": "b07",
+    "text": "จองสนาม 1 มะรืน 10 โมงเช้า ชั่วโมงเดียว",
+    "tags": [
+     "date_relative",
+     "duration"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": "2026-12-13",
+     "start": 10,
+     "end": 11,
+     "field": 1
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": "2026-12-13",
+     "start": 10,
+     "end": 11,
+     "field": 1,
+     "duration": 1,
+     "window": [
+      8,
+      12
+     ]
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "b08",
+    "text": "ขอจองสนามที่ 4 วันอาทิตย์ 3 ทุ่ม",
+    "tags": [
+     "weekday_this",
+     "time_thai"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": "2026-12-13",
+     "start": 21,
+     "end": null,
+     "field": 4
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": "2026-12-13",
+     "start": 21,
+     "end": null,
+     "field": 4,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "b09",
+    "text": "จองเลย สนาม 5 พรุ่งนี้ 5 โมงเย็นถึง 1 ทุ่ม",
+    "tags": [
+     "time_thai"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": "2026-12-12",
+     "start": 17,
+     "end": 19,
+     "field": 5
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": 17,
+     "end": 19,
+     "field": 5,
+     "duration": null,
+     "window": [
+      17,
+      20
+     ]
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "b10",
+    "text": "จองสนามพรุ่งนี้เย็นๆ",
+    "tags": [
+     "colloquial",
+     "window"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": "2026-12-12",
+     "start": null,
+     "end": null,
+     "field": null,
+     "window": [
+      17,
+      20
+     ]
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": [
+      17,
+      20
+     ]
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true,
+     "window": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "b11",
+    "text": "อยากเตะบอลพรุ่งนี้ 2 ทุ่ม จองให้หน่อย",
+    "tags": [
+     "colloquial"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": "2026-12-12",
+     "start": 20,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": 20,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "b12",
+    "text": "จองครับ",
+    "tags": [
+     "short"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.0
+   },
+   {
+    "id": "b13",
+    "text": "ขอจองสนามวันจันทร์หน้า 2 ทุ่ม",
+    "tags": [
+     "weekday_next"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": "2026-12-14",
+     "start": 20,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": "2026-12-21",
+     "start": 20,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": false,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": false,
+    "ms": 0.1
+   },
+   {
+    "id": "b14",
+    "text": "จอง สนาม3 20.00-22.00 พรุ่งนี้",
+    "tags": [
+     "time_numeric"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": "2026-12-12",
+     "start": 20,
+     "end": 22,
+     "field": 3
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": 20,
+     "end": 22,
+     "field": 3,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "b15",
+    "text": "บุ๊คสนามพรุ่งนี้ 2 ทุ่มได้ไหม",
+    "tags": [
+     "colloquial"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": "2026-12-12",
+     "start": 20,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": 20,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": false,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": false,
+    "ms": 0.1
+   },
+   {
+    "id": "b16",
+    "text": "ล็อคสนาม 1 พรุ่งนี้สามทุ่มให้หน่อย",
+    "tags": [
+     "colloquial",
+     "thai_number"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": "2026-12-12",
+     "start": 21,
+     "end": null,
+     "field": 1
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": 21,
+     "end": null,
+     "field": 1,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": false,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": false,
+    "ms": 0.1
+   },
+   {
+    "id": "b17",
+    "text": "จองสนามสาม วันเสาร์นี้ หกโมงเย็น",
+    "tags": [
+     "thai_number",
+     "weekday_this"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": "2026-12-12",
+     "start": 18,
+     "end": null,
+     "field": 3
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": 18,
+     "end": null,
+     "field": 3,
+     "duration": null,
+     "window": [
+      17,
+      20
+     ]
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.3
+   },
+   {
+    "id": "b18",
+    "text": "จอง 2 ชั่วโมง พรุ่งนี้ 1 ทุ่ม",
+    "tags": [
+     "duration",
+     "time_thai"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": "2026-12-12",
+     "start": 19,
+     "end": 21,
+     "field": null,
+     "duration": 2
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": 19,
+     "end": 21,
+     "field": null,
+     "duration": 2,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true,
+     "duration": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "b19",
+    "text": "จองสนาม 6 วันที่ 24 ธันวาคม 2569 เวลา 18:00-21:00",
+    "tags": [
+     "date_absolute",
+     "buddhist_year"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": "2026-12-24",
+     "start": 18,
+     "end": 21,
+     "field": 6
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": "2026-12-24",
+     "start": 18,
+     "end": 21,
+     "field": 6,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "b20",
+    "text": "จองพรุ่งนี้ 2 ทุ่ม ชื่อต้น เบอร์ 0812345678",
+    "tags": [
+     "time_thai"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": "2026-12-12",
+     "start": 20,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": 20,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "b21",
+    "text": "ขอจองสนาม 2 ทุ่ม พรุ่งนี้ 2 ชม.",
+    "tags": [
+     "ambiguous",
+     "time_thai"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": "2026-12-12",
+     "start": 20,
+     "end": 22,
+     "field": null,
+     "duration": 2
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": null,
+     "end": null,
+     "field": 2,
+     "duration": 2,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": false,
+     "end": false,
+     "field": false,
+     "duration": true
+    },
+    "exact": false,
+    "ms": 0.1
+   },
+   {
+    "id": "b22",
+    "text": "จองให้หน่อย สนามไหนก็ได้ เสาร์หน้า 4 ทุ่ม",
+    "tags": [
+     "weekday_next"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": "2026-12-19",
+     "start": 22,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": "2026-12-19",
+     "start": 22,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "b23",
+    "text": "จองสนาม 4 วันพุธนี้ บ่ายสอง",
+    "tags": [
+     "weekday_this",
+     "thai_number"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": "2026-12-16",
+     "start": 14,
+     "end": null,
+     "field": 4
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": "2026-12-16",
+     "start": 14,
+     "end": null,
+     "field": 4,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "b24",
+    "text": "จองสนาม 1 tmr 7pm",
+    "tags": [
+     "english_mix"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": "2026-12-12",
+     "start": 19,
+     "end": null,
+     "field": 1
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": 1,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": false,
+     "start": false,
+     "end": true,
+     "field": true
+    },
+    "exact": false,
+    "ms": 0.1
+   },
+   {
+    "id": "b25",
+    "text": "ขอจองตอนสองทุ่มครับ",
+    "tags": [
+     "thai_number"
+    ],
+    "expected": {
+     "intent": "book",
+     "also": [],
+     "date": null,
+     "start": 20,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "book",
+     "intents": [
+      "book"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": 20,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "p01",
+    "text": "ราคาเท่าไหร่",
+    "tags": [
+     "price"
+    ],
+    "expected": {
+     "intent": "price",
+     "also": [],
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "price",
+     "intents": [
+      "price"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.0
+   },
+   {
+    "id": "p02",
+    "text": "ค่าสนามชั่วโมงละกี่บาท",
+    "tags": [
+     "price"
+    ],
+    "expected": {
+     "intent": "price",
+     "also": [],
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "price",
+     "intents": [
+      "price"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "p03",
+    "text": "17:00-19:00 ราคาเท่าไหร่",
+    "tags": [
+     "price",
+     "time_numeric"
+    ],
+    "expected": {
+     "intent": "price",
+     "also": [],
+     "date": null,
+     "start": 17,
+     "end": 19,
+     "field": null
+    },
+    "predicted": {
+     "intent": "price",
+     "intents": [
+      "price"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": 17,
+     "end": 19,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "p04",
+    "text": "2 ทุ่มถึง 4 ทุ่ม กี่บาท",
+    "tags": [
+     "price",
+     "time_thai"
+    ],
+    "expected": {
+     "intent": "price",
+     "also": [],
+     "date": null,
+     "start": 20,
+     "end": 22,
+     "field": null
+    },
+    "predicted": {
+     "intent": "price",
+     "intents": [
+      "price"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": 20,
+     "end": 22,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "p05",
+    "text": "ตอนกลางวันราคาเท่าไร",
+    "tags": [
+     "price"
+    ],
+    "expected": {
+     "intent": "price",
+     "also": [],
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "price",
+     "intents": [
+      "price"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "p06",
+    "text": "เรทสนามหลัง 6 โมงเย็นเท่าไหร่",
+    "tags": [
+     "price",
+     "window"
+    ],
+    "expected": {
+     "intent": "price",
+     "also": [],
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "window": [
+      18,
+      24
+     ]
+    },
+    "predicted": {
+     "intent": "price",
+     "intents": [
+      "price"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": [
+      18,
+      24
+     ]
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true,
+     "window": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "p07",
+    "text": "เตะ 3 ชั่วโมงตอนเย็นต้องจ่ายเท่าไหร่",
+    "tags": [
+     "price",
+     "duration"
+    ],
+    "expected": {
+     "intent": "price",
+     "also": [],
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": 3,
+     "window": [
+      17,
+      20
+     ]
+    },
+    "predicted": {
+     "intent": "price",
+     "intents": [
+      "price"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": 3,
+     "window": [
+      17,
+      20
+     ]
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true,
+     "duration": true,
+     "window": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "p08",
+    "text": "แพงไหม",
+    "tags": [
+     "price",
+     "colloquial"
+    ],
+    "expected": {
+     "intent": "price",
+     "also": [],
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "other",
+     "intents": [
+      "other"
+     ],
+     "source": "none",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": false,
+    "also_ok": null,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": false,
+    "ms": 0.0
+   },
+   {
+    "id": "p09",
+    "text": "พรุ่งนี้ 2 ทุ่มว่างไหม ราคาเท่าไหร่",
+    "tags": [
+     "multi_intent"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [
+      "price"
+     ],
+     "date": "2026-12-12",
+     "start": 20,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability",
+      "price"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": 20,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": true,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "r01",
+    "text": "ห้ามใส่ปุ่มเหล็กใช่ไหม",
+    "tags": [
+     "rules"
+    ],
+    "expected": {
+     "intent": "rules",
+     "also": []
+    },
+    "predicted": {
+     "intent": "rules",
+     "intents": [
+      "rules"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "r02",
+    "text": "ที่จอดรถมีไหม",
+    "tags": [
+     "rules"
+    ],
+    "expected": {
+     "intent": "rules",
+     "also": []
+    },
+    "predicted": {
+     "intent": "rules",
+     "intents": [
+      "rules"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.0
+   },
+   {
+    "id": "r03",
+    "text": "มีห้องอาบน้ำไหม",
+    "tags": [
+     "rules"
+    ],
+    "expected": {
+     "intent": "rules",
+     "also": []
+    },
+    "predicted": {
+     "intent": "rules",
+     "intents": [
+      "rules"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "r04",
+    "text": "ยกเลิกการจองได้ไหม คืนเงินไหม",
+    "tags": [
+     "rules"
+    ],
+    "expected": {
+     "intent": "rules",
+     "also": []
+    },
+    "predicted": {
+     "intent": "rules",
+     "intents": [
+      "rules"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "r05",
+    "text": "สนามเปิดกี่โมง",
+    "tags": [
+     "rules"
+    ],
+    "expected": {
+     "intent": "rules",
+     "also": []
+    },
+    "predicted": {
+     "intent": "rules",
+     "intents": [
+      "rules"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.0
+   },
+   {
+    "id": "r06",
+    "text": "เปิดวันหยุดไหม",
+    "tags": [
+     "rules"
+    ],
+    "expected": {
+     "intent": "rules",
+     "also": []
+    },
+    "predicted": {
+     "intent": "rules",
+     "intents": [
+      "rules"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.0
+   },
+   {
+    "id": "r07",
+    "text": "สูบบุหรี่ได้ไหม",
+    "tags": [
+     "rules"
+    ],
+    "expected": {
+     "intent": "rules",
+     "also": []
+    },
+    "predicted": {
+     "intent": "rules",
+     "intents": [
+      "rules"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.0
+   },
+   {
+    "id": "r08",
+    "text": "เอาเบียร์เข้าไปได้ไหม",
+    "tags": [
+     "rules"
+    ],
+    "expected": {
+     "intent": "rules",
+     "also": []
+    },
+    "predicted": {
+     "intent": "rules",
+     "intents": [
+      "rules"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "r09",
+    "text": "มีลูกบอลให้ยืมไหม",
+    "tags": [
+     "rules"
+    ],
+    "expected": {
+     "intent": "rules",
+     "also": []
+    },
+    "predicted": {
+     "intent": "rules",
+     "intents": [
+      "rules"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.0
+   },
+   {
+    "id": "r10",
+    "text": "ใส่ร้องเท้าผ้าใบได้ไหม",
+    "tags": [
+     "rules",
+     "typo"
+    ],
+    "expected": {
+     "intent": "rules",
+     "also": []
+    },
+    "predicted": {
+     "intent": "other",
+     "intents": [
+      "other"
+     ],
+     "source": "none",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": false,
+    "also_ok": null,
+    "slots": {},
+    "exact": false,
+    "ms": 0.1
+   },
+   {
+    "id": "r11",
+    "text": "ต้องมาก่อนเวลากี่นาที",
+    "tags": [
+     "rules"
+    ],
+    "expected": {
+     "intent": "rules",
+     "also": []
+    },
+    "predicted": {
+     "intent": "rules",
+     "intents": [
+      "rules"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "r12",
+    "text": "มีเสื้อเอี๊ยมไหม",
+    "tags": [
+     "rules"
+    ],
+    "expected": {
+     "intent": "rules",
+     "also": []
+    },
+    "predicted": {
+     "intent": "rules",
+     "intents": [
+      "rules"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.0
+   },
+   {
+    "id": "r13",
+    "text": "ฝนตกเลื่อนได้ไหม",
+    "tags": [
+     "rules"
+    ],
+    "expected": {
+     "intent": "rules",
+     "also": []
+    },
+    "predicted": {
+     "intent": "rules",
+     "intents": [
+      "rules"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "r14",
+    "text": "เลื่อนวันจองได้กี่ครั้ง",
+    "tags": [
+     "rules"
+    ],
+    "expected": {
+     "intent": "rules",
+     "also": []
+    },
+    "predicted": {
+     "intent": "rules",
+     "intents": [
+      "rules"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "r15",
+    "text": "จองล่วงหน้าได้กี่วัน",
+    "tags": [
+     "rules"
+    ],
+    "expected": {
+     "intent": "rules",
+     "also": []
+    },
+    "predicted": {
+     "intent": "rules",
+     "intents": [
+      "rules"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "r16",
+    "text": "สนามเล่นกี่คนต่อทีม",
+    "tags": [
+     "rules",
+     "semantic"
+    ],
+    "expected": {
+     "intent": "rules",
+     "also": []
+    },
+    "predicted": {
+     "intent": "other",
+     "intents": [
+      "other"
+     ],
+     "source": "none",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": false,
+    "also_ok": null,
+    "slots": {},
+    "exact": false,
+    "ms": 0.1
+   },
+   {
+    "id": "r17",
+    "text": "มีน้ำขายไหม",
+    "tags": [
+     "rules",
+     "semantic"
+    ],
+    "expected": {
+     "intent": "rules",
+     "also": []
+    },
+    "predicted": {
+     "intent": "other",
+     "intents": [
+      "other"
+     ],
+     "source": "none",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": false,
+    "also_ok": null,
+    "slots": {},
+    "exact": false,
+    "ms": 0.0
+   },
+   {
+    "id": "r18",
+    "text": "เบอร์โทรแอดมินคืออะไร",
+    "tags": [
+     "rules"
+    ],
+    "expected": {
+     "intent": "rules",
+     "also": []
+    },
+    "predicted": {
+     "intent": "rules",
+     "intents": [
+      "rules"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.0
+   },
+   {
+    "id": "r19",
+    "text": "เอาหมาไปด้วยได้ไหม",
+    "tags": [
+     "rules",
+     "semantic"
+    ],
+    "expected": {
+     "intent": "rules",
+     "also": []
+    },
+    "predicted": {
+     "intent": "other",
+     "intents": [
+      "other"
+     ],
+     "source": "none",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": false,
+    "also_ok": null,
+    "slots": {},
+    "exact": false,
+    "ms": 0.0
+   },
+   {
+    "id": "r20",
+    "text": "พรุ่งนี้ 2 ทุ่มว่างไหม ห้ามใส่ปุ่มเหล็กใช่ไหม",
+    "tags": [
+     "multi_intent"
+    ],
+    "expected": {
+     "intent": "availability",
+     "also": [
+      "rules"
+     ],
+     "date": "2026-12-12",
+     "start": 20,
+     "end": null,
+     "field": null
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability",
+      "rules"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": 20,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": true,
+    "slots": {
+     "date": true,
+     "start": true,
+     "end": true,
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "r21",
+    "text": "ถ้าสลิปปลอมจะเป็นยังไง",
+    "tags": [
+     "rules"
+    ],
+    "expected": {
+     "intent": "rules",
+     "also": []
+    },
+    "predicted": {
+     "intent": "rules",
+     "intents": [
+      "rules"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "r22",
+    "text": "ฝากกระเป๋าได้ไหม",
+    "tags": [
+     "rules",
+     "semantic"
+    ],
+    "expected": {
+     "intent": "rules",
+     "also": []
+    },
+    "predicted": {
+     "intent": "other",
+     "intents": [
+      "other"
+     ],
+     "source": "none",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": false,
+    "also_ok": null,
+    "slots": {},
+    "exact": false,
+    "ms": 0.0
+   },
+   {
+    "id": "c01",
+    "text": "ตอนนี้สนาม 1 มีคนเล่นไหม",
+    "tags": [
+     "camera"
+    ],
+    "expected": {
+     "intent": "camera",
+     "also": [],
+     "field": 1
+    },
+    "predicted": {
+     "intent": "camera",
+     "intents": [
+      "camera"
+     ],
+     "source": "rules",
+     "date": "2026-12-11",
+     "start": null,
+     "end": null,
+     "field": 1,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "c02",
+    "text": "ขอดูกล้องสนาม 3",
+    "tags": [
+     "camera"
+    ],
+    "expected": {
+     "intent": "camera",
+     "also": [],
+     "field": 3
+    },
+    "predicted": {
+     "intent": "camera",
+     "intents": [
+      "camera"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": 3,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {
+     "field": true
+    },
+    "exact": true,
+    "ms": 0.0
+   },
+   {
+    "id": "c03",
+    "text": "สนามไหนมีคนเตะอยู่บ้าง",
+    "tags": [
+     "camera"
+    ],
+    "expected": {
+     "intent": "camera",
+     "also": []
+    },
+    "predicted": {
+     "intent": "camera",
+     "intents": [
+      "camera"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "c04",
+    "text": "ตอนนี้คนเยอะไหม",
+    "tags": [
+     "camera"
+    ],
+    "expected": {
+     "intent": "camera",
+     "also": []
+    },
+    "predicted": {
+     "intent": "camera",
+     "intents": [
+      "camera"
+     ],
+     "source": "rules",
+     "date": "2026-12-11",
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.0
+   },
+   {
+    "id": "c05",
+    "text": "ส่องสนาม 2 ให้หน่อย",
+    "tags": [
+     "camera",
+     "colloquial"
+    ],
+    "expected": {
+     "intent": "camera",
+     "also": [],
+     "field": 2
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": 2,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": false,
+    "also_ok": null,
+    "slots": {
+     "field": true
+    },
+    "exact": false,
+    "ms": 0.1
+   },
+   {
+    "id": "c06",
+    "text": "ชั่วโมงก่อนหน้าเรามีคนเล่นไหม",
+    "tags": [
+     "camera"
+    ],
+    "expected": {
+     "intent": "camera",
+     "also": []
+    },
+    "predicted": {
+     "intent": "camera",
+     "intents": [
+      "camera"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "s01",
+    "text": "สถานะการจอง",
+    "tags": [
+     "status"
+    ],
+    "expected": {
+     "intent": "status",
+     "also": []
+    },
+    "predicted": {
+     "intent": "status",
+     "intents": [
+      "status",
+      "book"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.0
+   },
+   {
+    "id": "s02",
+    "text": "เช็คการจองของผมหน่อย",
+    "tags": [
+     "status"
+    ],
+    "expected": {
+     "intent": "status",
+     "also": []
+    },
+    "predicted": {
+     "intent": "status",
+     "intents": [
+      "status",
+      "book"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.2
+   },
+   {
+    "id": "s03",
+    "text": "BK-20261212-AB12 ได้รับการยืนยันหรือยัง",
+    "tags": [
+     "status"
+    ],
+    "expected": {
+     "intent": "status",
+     "also": []
+    },
+    "predicted": {
+     "intent": "status",
+     "intents": [
+      "status"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "s04",
+    "text": "จองไว้แล้ว ยืนยันหรือยัง",
+    "tags": [
+     "status"
+    ],
+    "expected": {
+     "intent": "status",
+     "also": []
+    },
+    "predicted": {
+     "intent": "status",
+     "intents": [
+      "status",
+      "book"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.1
+   },
+   {
+    "id": "s05",
+    "text": "แอดมินอนุมัติให้ยัง",
+    "tags": [
+     "status",
+     "semantic"
+    ],
+    "expected": {
+     "intent": "status",
+     "also": []
+    },
+    "predicted": {
+     "intent": "other",
+     "intents": [
+      "other"
+     ],
+     "source": "none",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": false,
+    "also_ok": null,
+    "slots": {},
+    "exact": false,
+    "ms": 0.1
+   },
+   {
+    "id": "x01",
+    "text": "ยกเลิก",
+    "tags": [
+     "cancel"
+    ],
+    "expected": {
+     "intent": "cancel",
+     "also": []
+    },
+    "predicted": {
+     "intent": "cancel",
+     "intents": [
+      "cancel"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.0
+   },
+   {
+    "id": "x02",
+    "text": "ไม่เอาแล้ว",
+    "tags": [
+     "cancel"
+    ],
+    "expected": {
+     "intent": "cancel",
+     "also": []
+    },
+    "predicted": {
+     "intent": "cancel",
+     "intents": [
+      "cancel"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.0
+   },
+   {
+    "id": "x03",
+    "text": "เริ่มใหม่",
+    "tags": [
+     "cancel"
+    ],
+    "expected": {
+     "intent": "cancel",
+     "also": []
+    },
+    "predicted": {
+     "intent": "cancel",
+     "intents": [
+      "cancel"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.0
+   },
+   {
+    "id": "g01",
+    "text": "สวัสดีครับ",
+    "tags": [
+     "greeting"
+    ],
+    "expected": {
+     "intent": "greeting",
+     "also": []
+    },
+    "predicted": {
+     "intent": "greeting",
+     "intents": [
+      "greeting"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.0
+   },
+   {
+    "id": "g02",
+    "text": "hello",
+    "tags": [
+     "greeting"
+    ],
+    "expected": {
+     "intent": "greeting",
+     "also": []
+    },
+    "predicted": {
+     "intent": "greeting",
+     "intents": [
+      "greeting"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.0
+   },
+   {
+    "id": "g03",
+    "text": "ทำอะไรได้บ้าง",
+    "tags": [
+     "greeting"
+    ],
+    "expected": {
+     "intent": "greeting",
+     "also": []
+    },
+    "predicted": {
+     "intent": "greeting",
+     "intents": [
+      "greeting"
+     ],
+     "source": "rules",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.0
+   },
+   {
+    "id": "o01",
+    "text": "ใครเป็นนายกตอนนี้",
+    "tags": [
+     "other"
+    ],
+    "expected": {
+     "intent": "other",
+     "also": []
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-11",
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": false,
+    "also_ok": null,
+    "slots": {},
+    "exact": false,
+    "ms": 0.0
+   },
+   {
+    "id": "o02",
+    "text": "ขอบคุณครับ",
+    "tags": [
+     "other"
+    ],
+    "expected": {
+     "intent": "other",
+     "also": []
+    },
+    "predicted": {
+     "intent": "other",
+     "intents": [
+      "other"
+     ],
+     "source": "none",
+     "date": null,
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": true,
+    "also_ok": null,
+    "slots": {},
+    "exact": true,
+    "ms": 0.0
+   },
+   {
+    "id": "o03",
+    "text": "อากาศพรุ่งนี้เป็นไง",
+    "tags": [
+     "other"
+    ],
+    "expected": {
+     "intent": "other",
+     "also": []
+    },
+    "predicted": {
+     "intent": "availability",
+     "intents": [
+      "availability"
+     ],
+     "source": "rules",
+     "date": "2026-12-12",
+     "start": null,
+     "end": null,
+     "field": null,
+     "duration": null,
+     "window": null
+    },
+    "intent_ok": false,
+    "also_ok": null,
+    "slots": {},
+    "exact": false,
+    "ms": 0.0
+   }
+  ]
+ },
+ "rag": {
+  "n": 32,
+  "hit@1": 0.78125,
+  "hit@3": 0.90625,
+  "mrr": 0.8281249999999999,
+  "latency_ms_median": 0.5,
+  "rows": [
+   {
+    "id": "q01",
+    "text": "ใส่สตั๊ดปุ่มเหล็กได้ไหม",
+    "accept": [
+     "รองเท้าและการแต่งกาย"
+    ],
+    "top3": [
+     "รองเท้าและการแต่งกาย",
+     "อุปกรณ์ให้เช่า",
+     "ข้อห้ามในสนาม"
+    ],
+    "rank": 1,
+    "ms": 2.4
+   },
+   {
+    "id": "q02",
+    "text": "เล่นเท้าเปล่าได้หรือเปล่า",
+    "accept": [
+     "รองเท้าและการแต่งกาย"
+    ],
+    "top3": [
+     "รองเท้าและการแต่งกาย",
+     "เวลาเปิด-ปิด",
+     "การยกเลิกและเลื่อนการจอง"
+    ],
+    "rank": 1,
+    "ms": 0.3
+   },
+   {
+    "id": "q03",
+    "text": "เอารถมาจอดได้ไหม ต้องเสียเงินไหม",
+    "accept": [
+     "ที่จอดรถ"
+    ],
+    "top3": [
+     "ที่จอดรถ",
+     "การชำระเงินและการยืนยัน",
+     "ข้อห้ามในสนาม"
+    ],
+    "rank": 1,
+    "ms": 0.7
+   },
+   {
+    "id": "q04",
+    "text": "จอดมอไซค์ตรงไหน",
+    "accept": [
+     "ที่จอดรถ"
+    ],
+    "top3": [
+     "ที่จอดรถ",
+     "ติดต่อแอดมิน",
+     "การยกเลิกและเลื่อนการจอง"
+    ],
+    "rank": 1,
+    "ms": 0.8
+   },
+   {
+    "id": "q05",
+    "text": "เตะเสร็จมีที่อาบน้ำไหม",
+    "accept": [
+     "สิ่งอำนวยความสะดวก"
+    ],
+    "top3": [
+     "สิ่งอำนวยความสะดวก",
+     "ที่จอดรถ",
+     "ข้อห้ามในสนาม"
+    ],
+    "rank": 1,
+    "ms": 0.6
+   },
+   {
+    "id": "q06",
+    "text": "มีที่เก็บกระเป๋าไหม",
+    "accept": [
+     "สิ่งอำนวยความสะดวก"
+    ],
+    "top3": [
+     "ที่จอดรถ",
+     "เวลาเปิด-ปิด",
+     "การมาถึงสนาม"
+    ],
+    "rank": null,
+    "ms": 0.7
+   },
+   {
+    "id": "q07",
+    "text": "มีไวไฟไหม",
+    "accept": [
+     "สิ่งอำนวยความสะดวก"
+    ],
+    "top3": [],
+    "rank": null,
+    "ms": 0.5
+   },
+   {
+    "id": "q08",
+    "text": "ซื้อน้ำดื่มที่สนามได้ไหม",
+    "accept": [
+     "สิ่งอำนวยความสะดวก"
+    ],
+    "top3": [
+     "สนามและขนาด",
+     "ข้อห้ามในสนาม",
+     "สิ่งอำนวยความสะดวก"
+    ],
+    "rank": 3,
+    "ms": 0.7
+   },
+   {
+    "id": "q09",
+    "text": "ฝนตกหนักทำยังไง",
+    "accept": [
+     "การยกเลิกและเลื่อนการจอง"
+    ],
+    "top3": [
+     "การยกเลิกและเลื่อนการจอง",
+     "ติดต่อแอดมิน",
+     "สิ่งอำนวยความสะดวก"
+    ],
+    "rank": 1,
+    "ms": 0.5
+   },
+   {
+    "id": "q10",
+    "text": "ยกเลิกแล้วได้เงินคืนไหม",
+    "accept": [
+     "การยกเลิกและเลื่อนการจอง"
+    ],
+    "top3": [
+     "การยกเลิกและเลื่อนการจอง",
+     "การชำระเงินและการยืนยัน",
+     "สลิปปลอมและสลิปซ้ำ"
+    ],
+    "rank": 1,
+    "ms": 0.6
+   },
+   {
+    "id": "q11",
+    "text": "เลื่อนวันได้กี่ครั้ง",
+    "accept": [
+     "การยกเลิกและเลื่อนการจอง"
+    ],
+    "top3": [
+     "การยกเลิกและเลื่อนการจอง",
+     "การชำระเงินและการยืนยัน",
+     "การมาถึงสนาม"
+    ],
+    "rank": 1,
+    "ms": 0.6
+   },
+   {
+    "id": "q12",
+    "text": "มีลูกบอลให้ยืมไหม",
+    "accept": [
+     "อุปกรณ์ให้เช่า"
+    ],
+    "top3": [
+     "อุปกรณ์ให้เช่า"
+    ],
+    "rank": 1,
+    "ms": 0.8
+   },
+   {
+    "id": "q13",
+    "text": "มีเสื้อแบ่งทีมไหม ราคาเท่าไหร่",
+    "accept": [
+     "อุปกรณ์ให้เช่า"
+    ],
+    "top3": [
+     "อุปกรณ์ให้เช่า",
+     "ราคาค่าสนาม",
+     "รองเท้าและการแต่งกาย"
+    ],
+    "rank": 1,
+    "ms": 0.6
+   },
+   {
+    "id": "q14",
+    "text": "มีรองเท้าให้เช่าไหม",
+    "accept": [
+     "อุปกรณ์ให้เช่า",
+     "รองเท้าและการแต่งกาย"
+    ],
+    "top3": [
+     "อุปกรณ์ให้เช่า",
+     "รองเท้าและการแต่งกาย",
+     "ข้อห้ามในสนาม"
+    ],
+    "rank": 1,
+    "ms": 0.5
+   },
+   {
+    "id": "q15",
+    "text": "สนามปิดกี่โมง",
+    "accept": [
+     "เวลาเปิด-ปิด"
+    ],
+    "top3": [
+     "เวลาเปิด-ปิด",
+     "การมาถึงสนาม",
+     "กล้องวงจรปิด"
+    ],
+    "rank": 1,
+    "ms": 0.6
+   },
+   {
+    "id": "q16",
+    "text": "วันหยุดนักขัตฤกษ์เปิดไหม",
+    "accept": [
+     "เวลาเปิด-ปิด"
+    ],
+    "top3": [
+     "เวลาเปิด-ปิด",
+     "กล้องวงจรปิด",
+     "การมาถึงสนาม"
+    ],
+    "rank": 1,
+    "ms": 0.6
+   },
+   {
+    "id": "q17",
+    "text": "จองได้นานสุดกี่ชั่วโมง",
+    "accept": [
+     "เวลาเปิด-ปิด"
+    ],
+    "top3": [
+     "เวลาเปิด-ปิด",
+     "ราคาค่าสนาม",
+     "การยกเลิกและเลื่อนการจอง"
+    ],
+    "rank": 1,
+    "ms": 0.5
+   },
+   {
+    "id": "q18",
+    "text": "สนามใหญ่แค่ไหน เล่นทีมละกี่คน",
+    "accept": [
+     "สนามและขนาด"
+    ],
+    "top3": [
+     "สนามและขนาด",
+     "ข้อห้ามในสนาม",
+     "การมาถึงสนาม"
+    ],
+    "rank": 1,
+    "ms": 0.5
+   },
+   {
+    "id": "q19",
+    "text": "มีทั้งหมดกี่สนาม",
+    "accept": [
+     "สนามและขนาด"
+    ],
+    "top3": [
+     "สนามและขนาด",
+     "ข้อห้ามในสนาม",
+     "การมาถึงสนาม"
+    ],
+    "rank": 1,
+    "ms": 0.5
+   },
+   {
+    "id": "q20",
+    "text": "กลางคืนชั่วโมงละเท่าไหร่",
+    "accept": [
+     "ราคาค่าสนาม"
+    ],
+    "top3": [
+     "เวลาเปิด-ปิด",
+     "ราคาค่าสนาม",
+     "การยกเลิกและเลื่อนการจอง"
+    ],
+    "rank": 2,
+    "ms": 0.4
+   },
+   {
+    "id": "q21",
+    "text": "ทำไมหลังหกโมงแพงกว่า",
+    "accept": [
+     "ราคาค่าสนาม"
+    ],
+    "top3": [
+     "เวลาเปิด-ปิด",
+     "การยกเลิกและเลื่อนการจอง",
+     "ราคาค่าสนาม"
+    ],
+    "rank": 3,
+    "ms": 0.3
+   },
+   {
+    "id": "q22",
+    "text": "ต้องโอนเงินภายในกี่นาที",
+    "accept": [
+     "การชำระเงินและการยืนยัน"
+    ],
+    "top3": [
+     "การชำระเงินและการยืนยัน",
+     "การยกเลิกและเลื่อนการจอง",
+     "กล้องวงจรปิด"
+    ],
+    "rank": 1,
+    "ms": 0.4
+   },
+   {
+    "id": "q23",
+    "text": "จ่ายเงินแล้วจะได้ใบยืนยันตอนไหน",
+    "accept": [
+     "การชำระเงินและการยืนยัน"
+    ],
+    "top3": [
+     "การชำระเงินและการยืนยัน",
+     "การยกเลิกและเลื่อนการจอง",
+     "สลิปปลอมและสลิปซ้ำ"
+    ],
+    "rank": 1,
+    "ms": 0.4
+   },
+   {
+    "id": "q24",
+    "text": "ถ้าใช้สลิปปลอมจะโดนอะไร",
+    "accept": [
+     "สลิปปลอมและสลิปซ้ำ"
+    ],
+    "top3": [
+     "สลิปปลอมและสลิปซ้ำ",
+     "การชำระเงินและการยืนยัน",
+     "การยกเลิกและเลื่อนการจอง"
+    ],
+    "rank": 1,
+    "ms": 0.3
+   },
+   {
+    "id": "q25",
+    "text": "ดื่มเบียร์ในสนามได้ไหม",
+    "accept": [
+     "ข้อห้ามในสนาม"
+    ],
+    "top3": [
+     "ข้อห้ามในสนาม",
+     "สนามและขนาด",
+     "การมาถึงสนาม"
+    ],
+    "rank": 1,
+    "ms": 0.3
+   },
+   {
+    "id": "q26",
+    "text": "สูบบุหรี่ไฟฟ้าได้ไหม",
+    "accept": [
+     "ข้อห้ามในสนาม"
+    ],
+    "top3": [
+     "ข้อห้ามในสนาม",
+     "ที่จอดรถ",
+     "รองเท้าและการแต่งกาย"
+    ],
+    "rank": 1,
+    "ms": 0.3
+   },
+   {
+    "id": "q27",
+    "text": "ถ้าเผลอทำตาข่ายขาดต้องจ่ายไหม",
+    "accept": [
+     "ข้อห้ามในสนาม"
+    ],
+    "top3": [
+     "รองเท้าและการแต่งกาย",
+     "กล้องวงจรปิด",
+     "สนามและขนาด"
+    ],
+    "rank": null,
+    "ms": 0.3
+   },
+   {
+    "id": "q28",
+    "text": "ต้องมาถึงก่อนเวลาไหม ต้องบอกอะไรที่เคาน์เตอร์",
+    "accept": [
+     "การมาถึงสนาม"
+    ],
+    "top3": [
+     "การมาถึงสนาม",
+     "ที่จอดรถ",
+     "กล้องวงจรปิด"
+    ],
+    "rank": 1,
+    "ms": 0.4
+   },
+   {
+    "id": "q29",
+    "text": "เล่นเกินเวลาได้ไหม",
+    "accept": [
+     "การมาถึงสนาม"
+    ],
+    "top3": [
+     "การมาถึงสนาม",
+     "เวลาเปิด-ปิด",
+     "การชำระเงินและการยืนยัน"
+    ],
+    "rank": 1,
+    "ms": 0.3
+   },
+   {
+    "id": "q30",
+    "text": "ดูภาพสดในสนามได้ไหม",
+    "accept": [
+     "กล้องวงจรปิด"
+    ],
+    "top3": [
+     "สนามและขนาด",
+     "ข้อห้ามในสนาม",
+     "กล้องวงจรปิด"
+    ],
+    "rank": 3,
+    "ms": 0.3
+   },
+   {
+    "id": "q31",
+    "text": "ติดต่อแอดมินช่องทางไหน ตอบถึงกี่โมง",
+    "accept": [
+     "ติดต่อแอดมิน"
+    ],
+    "top3": [
+     "ติดต่อแอดมิน",
+     "การยกเลิกและเลื่อนการจอง",
+     "การมาถึงสนาม"
+    ],
+    "rank": 1,
+    "ms": 0.4
+   },
+   {
+    "id": "q32",
+    "text": "มีเรื่องด่วนโทรหาใคร",
+    "accept": [
+     "ติดต่อแอดมิน"
+    ],
+    "top3": [
+     "ติดต่อแอดมิน",
+     "การยกเลิกและเลื่อนการจอง",
+     "สิ่งอำนวยความสะดวก"
+    ],
+    "rank": 1,
+    "ms": 0.7
+   }
+  ]
+ }
+}

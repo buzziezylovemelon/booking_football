@@ -1,0 +1,104 @@
+{"id": "a01", "text": "พรุ่งนี้มีสนามไหนว่างบ้าง", "intent": "availability", "date": "2026-12-12", "tags": ["date_relative"]}
+{"id": "a02", "text": "วันนี้ว่างไหมครับ", "intent": "availability", "date": "2026-12-11", "tags": ["date_relative"]}
+{"id": "a03", "text": "เสาร์นี้มีสนามว่างไหม", "intent": "availability", "date": "2026-12-12", "tags": ["weekday_this"]}
+{"id": "a04", "text": "ศุกร์หน้า 2 ทุ่มว่างไหม", "intent": "availability", "date": "2026-12-18", "start": 20, "tags": ["weekday_next", "time_thai"]}
+{"id": "a05", "text": "เสาร์หน้าช่วงเย็นมีคิวไหม", "intent": "availability", "date": "2026-12-19", "window": [17, 20], "tags": ["weekday_next", "window"]}
+{"id": "a06", "text": "วันจันทร์หน้าว่างกี่โมงบ้าง", "intent": "availability", "date": "2026-12-14", "tags": ["weekday_next"]}
+{"id": "a07", "text": "พฤหัสหน้า 6 โมงเย็นว่างไหม", "intent": "availability", "date": "2026-12-17", "start": 18, "tags": ["weekday_next", "time_thai"]}
+{"id": "a08", "text": "มะรืนนี้หลัง 2 ทุ่มว่างไหม", "intent": "availability", "date": "2026-12-13", "window": [20, 24], "tags": ["date_relative", "window"]}
+{"id": "a09", "text": "พรุ่งนี้หลัง 2 ทุ่ม มีสนามไหนว่างติดกัน 2 ชั่วโมง", "intent": "availability", "date": "2026-12-12", "window": [20, 24], "duration": 2, "tags": ["window", "duration"]}
+{"id": "a10", "text": "วันที่ 20 ธันวา สนาม 5 ว่างไหม", "intent": "availability", "date": "2026-12-20", "field": 5, "tags": ["date_absolute"]}
+{"id": "a11", "text": "20/12 ช่วงเช้ามีสนามว่างไหม", "intent": "availability", "date": "2026-12-20", "window": [8, 12], "tags": ["date_absolute", "window"]}
+{"id": "a12", "text": "25 ธ.ค. 1 ทุ่มถึง 3 ทุ่ม ว่างไหม", "intent": "availability", "date": "2026-12-25", "start": 19, "end": 21, "tags": ["date_absolute", "time_thai"]}
+{"id": "a13", "text": "วันที่ 3 เดือนหน้าว่างไหม", "intent": "availability", "date": "2027-01-03", "tags": ["date_absolute"]}
+{"id": "a14", "text": "1 ม.ค. มีสนามว่างไหม", "intent": "availability", "date": "2027-01-01", "tags": ["date_absolute"]}
+{"id": "a15", "text": "คืนนี้ยังมีสนามว่างไหม", "intent": "availability", "date": "2026-12-11", "window": [18, 24], "tags": ["date_relative", "window"]}
+{"id": "a16", "text": "พรุ่งนี้ก่อนเที่ยงมีว่างไหม", "intent": "availability", "date": "2026-12-12", "window": [8, 12], "tags": ["window"]}
+{"id": "a17", "text": "มีสนามว่างตอนบ่ายวันอาทิตย์ไหม", "intent": "availability", "date": "2026-12-13", "window": [12, 17], "tags": ["weekday_this", "window"]}
+{"id": "a18", "text": "สนาม 3 พรุ่งนี้ว่างกี่โมงบ้าง", "intent": "availability", "date": "2026-12-12", "field": 3, "tags": ["date_relative"]}
+{"id": "a19", "text": "พรุ่งนี้ 19:00-21:00 สนามไหนว่าง", "intent": "availability", "date": "2026-12-12", "start": 19, "end": 21, "tags": ["time_numeric"]}
+{"id": "a20", "text": "เช็คคิวพรุ่งนี้สองทุ่มให้หน่อย", "intent": "availability", "date": "2026-12-12", "start": 20, "tags": ["time_thai", "thai_number"]}
+{"id": "a21", "text": "ขอดูตารางวันเสาร์หน่อย", "intent": "availability", "date": "2026-12-12", "tags": ["weekday_this"]}
+{"id": "a22", "text": "พรุ่งนี้ 8pm ว่างไหม", "intent": "availability", "date": "2026-12-12", "start": 20, "tags": ["english_mix"]}
+{"id": "a23", "text": "พุ่งนี้ว่างไหม", "intent": "availability", "date": "2026-12-12", "tags": ["typo"]}
+{"id": "a24", "text": "วันคริสต์มาสมีสนามว่างไหม", "intent": "availability", "date": "2026-12-25", "tags": ["colloquial"]}
+{"id": "a25", "text": "สัปดาห์หน้ามีวันไหนว่างบ้าง", "intent": "availability", "date": null, "tags": ["ambiguous"]}
+{"id": "a26", "text": "ตอนนี้มีสนามว่างไหม", "intent": "availability", "date": "2026-12-11", "tags": ["date_relative"]}
+{"id": "a27", "text": "หกโมงถึงแปดโมงเย็นพรุ่งนี้ว่างไหม", "intent": "availability", "date": "2026-12-12", "start": 18, "end": 20, "tags": ["time_thai", "thai_number"]}
+{"id": "a28", "text": "พรุ่งนี้ 4 โมงเย็นว่างไหม", "intent": "availability", "date": "2026-12-12", "start": 16, "tags": ["time_thai"]}
+{"id": "b01", "text": "จองสนาม 2 พรุ่งนี้ 2 ทุ่ม", "intent": "book", "date": "2026-12-12", "start": 20, "field": 2, "tags": ["time_thai"]}
+{"id": "b02", "text": "จองสนาม 3 พรุ่งนี้ 19:00-21:00 ชื่อบัส", "intent": "book", "date": "2026-12-12", "start": 19, "end": 21, "field": 3, "tags": ["time_numeric"]}
+{"id": "b03", "text": "ขอจองสนามสอง สองทุ่มถึงสี่ทุ่ม", "intent": "book", "start": 20, "end": 22, "field": 2, "tags": ["time_thai", "thai_number"]}
+{"id": "b04", "text": "อยากจองเสาร์หน้า 6 โมงเย็น 2 ชั่วโมง", "intent": "book", "date": "2026-12-19", "start": 18, "end": 20, "duration": 2, "tags": ["weekday_next", "duration"]}
+{"id": "b05", "text": "จองวันที่ 15 ธ.ค. บ่าย 3 โมง 2 ชม", "intent": "book", "date": "2026-12-15", "start": 15, "end": 17, "tags": ["date_absolute", "duration"]}
+{"id": "b06", "text": "จอง 20/12 18-20", "intent": "book", "date": "2026-12-20", "start": 18, "end": 20, "tags": ["date_absolute", "time_numeric"]}
+{"id": "b07", "text": "จองสนาม 1 มะรืน 10 โมงเช้า ชั่วโมงเดียว", "intent": "book", "date": "2026-12-13", "start": 10, "end": 11, "field": 1, "tags": ["date_relative", "duration"]}
+{"id": "b08", "text": "ขอจองสนามที่ 4 วันอาทิตย์ 3 ทุ่ม", "intent": "book", "date": "2026-12-13", "start": 21, "field": 4, "tags": ["weekday_this", "time_thai"]}
+{"id": "b09", "text": "จองเลย สนาม 5 พรุ่งนี้ 5 โมงเย็นถึง 1 ทุ่ม", "intent": "book", "date": "2026-12-12", "start": 17, "end": 19, "field": 5, "tags": ["time_thai"]}
+{"id": "b10", "text": "จองสนามพรุ่งนี้เย็นๆ", "intent": "book", "date": "2026-12-12", "window": [17, 20], "tags": ["colloquial", "window"]}
+{"id": "b11", "text": "อยากเตะบอลพรุ่งนี้ 2 ทุ่ม จองให้หน่อย", "intent": "book", "date": "2026-12-12", "start": 20, "tags": ["colloquial"]}
+{"id": "b12", "text": "จองครับ", "intent": "book", "tags": ["short"]}
+{"id": "b13", "text": "ขอจองสนามวันจันทร์หน้า 2 ทุ่ม", "intent": "book", "date": "2026-12-14", "start": 20, "tags": ["weekday_next"]}
+{"id": "b14", "text": "จอง สนาม3 20.00-22.00 พรุ่งนี้", "intent": "book", "date": "2026-12-12", "start": 20, "end": 22, "field": 3, "tags": ["time_numeric"]}
+{"id": "b15", "text": "บุ๊คสนามพรุ่งนี้ 2 ทุ่มได้ไหม", "intent": "book", "date": "2026-12-12", "start": 20, "tags": ["colloquial"]}
+{"id": "b16", "text": "ล็อคสนาม 1 พรุ่งนี้สามทุ่มให้หน่อย", "intent": "book", "date": "2026-12-12", "start": 21, "field": 1, "tags": ["colloquial", "thai_number"]}
+{"id": "b17", "text": "จองสนามสาม วันเสาร์นี้ หกโมงเย็น", "intent": "book", "date": "2026-12-12", "start": 18, "field": 3, "tags": ["thai_number", "weekday_this"]}
+{"id": "b18", "text": "จอง 2 ชั่วโมง พรุ่งนี้ 1 ทุ่ม", "intent": "book", "date": "2026-12-12", "start": 19, "end": 21, "duration": 2, "tags": ["duration", "time_thai"]}
+{"id": "b19", "text": "จองสนาม 6 วันที่ 24 ธันวาคม 2569 เวลา 18:00-21:00", "intent": "book", "date": "2026-12-24", "start": 18, "end": 21, "field": 6, "tags": ["date_absolute", "buddhist_year"]}
+{"id": "b20", "text": "จองพรุ่งนี้ 2 ทุ่ม ชื่อต้น เบอร์ 0812345678", "intent": "book", "date": "2026-12-12", "start": 20, "tags": ["time_thai"]}
+{"id": "b21", "text": "ขอจองสนาม 2 ทุ่ม พรุ่งนี้ 2 ชม.", "intent": "book", "date": "2026-12-12", "start": 20, "end": 22, "field": null, "duration": 2, "tags": ["ambiguous", "time_thai"]}
+{"id": "b22", "text": "จองให้หน่อย สนามไหนก็ได้ เสาร์หน้า 4 ทุ่ม", "intent": "book", "date": "2026-12-19", "start": 22, "tags": ["weekday_next"]}
+{"id": "b23", "text": "จองสนาม 4 วันพุธนี้ บ่ายสอง", "intent": "book", "date": "2026-12-16", "start": 14, "field": 4, "tags": ["weekday_this", "thai_number"]}
+{"id": "b24", "text": "จองสนาม 1 tmr 7pm", "intent": "book", "date": "2026-12-12", "start": 19, "field": 1, "tags": ["english_mix"]}
+{"id": "b25", "text": "ขอจองตอนสองทุ่มครับ", "intent": "book", "start": 20, "tags": ["thai_number"]}
+{"id": "p01", "text": "ราคาเท่าไหร่", "intent": "price", "tags": ["price"]}
+{"id": "p02", "text": "ค่าสนามชั่วโมงละกี่บาท", "intent": "price", "tags": ["price"]}
+{"id": "p03", "text": "17:00-19:00 ราคาเท่าไหร่", "intent": "price", "start": 17, "end": 19, "tags": ["price", "time_numeric"]}
+{"id": "p04", "text": "2 ทุ่มถึง 4 ทุ่ม กี่บาท", "intent": "price", "start": 20, "end": 22, "tags": ["price", "time_thai"]}
+{"id": "p05", "text": "ตอนกลางวันราคาเท่าไร", "intent": "price", "tags": ["price"]}
+{"id": "p06", "text": "เรทสนามหลัง 6 โมงเย็นเท่าไหร่", "intent": "price", "window": [18, 24], "tags": ["price", "window"]}
+{"id": "p07", "text": "เตะ 3 ชั่วโมงตอนเย็นต้องจ่ายเท่าไหร่", "intent": "price", "window": [17, 20], "duration": 3, "tags": ["price", "duration"]}
+{"id": "p08", "text": "แพงไหม", "intent": "price", "tags": ["price", "colloquial"]}
+{"id": "p09", "text": "พรุ่งนี้ 2 ทุ่มว่างไหม ราคาเท่าไหร่", "intent": "availability", "also": ["price"], "date": "2026-12-12", "start": 20, "tags": ["multi_intent"]}
+{"id": "r01", "text": "ห้ามใส่ปุ่มเหล็กใช่ไหม", "intent": "rules", "tags": ["rules"]}
+{"id": "r02", "text": "ที่จอดรถมีไหม", "intent": "rules", "tags": ["rules"]}
+{"id": "r03", "text": "มีห้องอาบน้ำไหม", "intent": "rules", "tags": ["rules"]}
+{"id": "r04", "text": "ยกเลิกการจองได้ไหม คืนเงินไหม", "intent": "rules", "tags": ["rules"]}
+{"id": "r05", "text": "สนามเปิดกี่โมง", "intent": "rules", "tags": ["rules"]}
+{"id": "r06", "text": "เปิดวันหยุดไหม", "intent": "rules", "tags": ["rules"]}
+{"id": "r07", "text": "สูบบุหรี่ได้ไหม", "intent": "rules", "tags": ["rules"]}
+{"id": "r08", "text": "เอาเบียร์เข้าไปได้ไหม", "intent": "rules", "tags": ["rules"]}
+{"id": "r09", "text": "มีลูกบอลให้ยืมไหม", "intent": "rules", "tags": ["rules"]}
+{"id": "r10", "text": "ใส่ร้องเท้าผ้าใบได้ไหม", "intent": "rules", "tags": ["rules", "typo"]}
+{"id": "r11", "text": "ต้องมาก่อนเวลากี่นาที", "intent": "rules", "tags": ["rules"]}
+{"id": "r12", "text": "มีเสื้อเอี๊ยมไหม", "intent": "rules", "tags": ["rules"]}
+{"id": "r13", "text": "ฝนตกเลื่อนได้ไหม", "intent": "rules", "tags": ["rules"]}
+{"id": "r14", "text": "เลื่อนวันจองได้กี่ครั้ง", "intent": "rules", "tags": ["rules"]}
+{"id": "r15", "text": "จองล่วงหน้าได้กี่วัน", "intent": "rules", "tags": ["rules"]}
+{"id": "r16", "text": "สนามเล่นกี่คนต่อทีม", "intent": "rules", "tags": ["rules", "semantic"]}
+{"id": "r17", "text": "มีน้ำขายไหม", "intent": "rules", "tags": ["rules", "semantic"]}
+{"id": "r18", "text": "เบอร์โทรแอดมินคืออะไร", "intent": "rules", "tags": ["rules"]}
+{"id": "r19", "text": "เอาหมาไปด้วยได้ไหม", "intent": "rules", "tags": ["rules", "semantic"]}
+{"id": "r20", "text": "พรุ่งนี้ 2 ทุ่มว่างไหม ห้ามใส่ปุ่มเหล็กใช่ไหม", "intent": "availability", "also": ["rules"], "date": "2026-12-12", "start": 20, "tags": ["multi_intent"]}
+{"id": "r21", "text": "ถ้าสลิปปลอมจะเป็นยังไง", "intent": "rules", "tags": ["rules"]}
+{"id": "r22", "text": "ฝากกระเป๋าได้ไหม", "intent": "rules", "tags": ["rules", "semantic"]}
+{"id": "c01", "text": "ตอนนี้สนาม 1 มีคนเล่นไหม", "intent": "camera", "field": 1, "tags": ["camera"]}
+{"id": "c02", "text": "ขอดูกล้องสนาม 3", "intent": "camera", "field": 3, "tags": ["camera"]}
+{"id": "c03", "text": "สนามไหนมีคนเตะอยู่บ้าง", "intent": "camera", "tags": ["camera"]}
+{"id": "c04", "text": "ตอนนี้คนเยอะไหม", "intent": "camera", "tags": ["camera"]}
+{"id": "c05", "text": "ส่องสนาม 2 ให้หน่อย", "intent": "camera", "field": 2, "tags": ["camera", "colloquial"]}
+{"id": "c06", "text": "ชั่วโมงก่อนหน้าเรามีคนเล่นไหม", "intent": "camera", "tags": ["camera"]}
+{"id": "s01", "text": "สถานะการจอง", "intent": "status", "tags": ["status"]}
+{"id": "s02", "text": "เช็คการจองของผมหน่อย", "intent": "status", "tags": ["status"]}
+{"id": "s03", "text": "BK-20261212-AB12 ได้รับการยืนยันหรือยัง", "intent": "status", "tags": ["status"]}
+{"id": "s04", "text": "จองไว้แล้ว ยืนยันหรือยัง", "intent": "status", "tags": ["status"]}
+{"id": "s05", "text": "แอดมินอนุมัติให้ยัง", "intent": "status", "tags": ["status", "semantic"]}
+{"id": "x01", "text": "ยกเลิก", "intent": "cancel", "tags": ["cancel"]}
+{"id": "x02", "text": "ไม่เอาแล้ว", "intent": "cancel", "tags": ["cancel"]}
+{"id": "x03", "text": "เริ่มใหม่", "intent": "cancel", "tags": ["cancel"]}
+{"id": "g01", "text": "สวัสดีครับ", "intent": "greeting", "tags": ["greeting"]}
+{"id": "g02", "text": "hello", "intent": "greeting", "tags": ["greeting"]}
+{"id": "g03", "text": "ทำอะไรได้บ้าง", "intent": "greeting", "tags": ["greeting"]}
+{"id": "o01", "text": "ใครเป็นนายกตอนนี้", "intent": "other", "tags": ["other"]}
+{"id": "o02", "text": "ขอบคุณครับ", "intent": "other", "tags": ["other"]}
+{"id": "o03", "text": "อากาศพรุ่งนี้เป็นไง", "intent": "other", "tags": ["other"]}

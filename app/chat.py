@@ -157,6 +157,29 @@ def detect_intents(raw: str, ent: Entities) -> list[str]:
     return found
 
 
+# ---------------- ตีความข้อความเดี่ยว (ใช้วัดผลใน eval/) ----------------
+def understand(msg: str, today: date, use_llm: bool = True) -> dict:
+    """ตีความข้อความเดียว โดยไม่มีบริบทบทสนทนาก่อนหน้า
+
+    ใช้ขั้นตอนเดียวกับ _handle() ตอนผู้ใช้ไม่ได้อยู่กลางการจอง:
+    กฎคำสำคัญก่อน -> มีวัน/เวลา/สนามถือว่าถามตารางว่าง -> ไม่งั้นถาม LLM -> ไม่ได้ก็ "other"
+    """
+    ent = extract(msg, today)
+    intents = detect_intents(msg, ent)
+    source = "rules"
+    if not intents:
+        if ent.has_slot_info:
+            intents = ["availability"]
+        else:
+            guessed = llm.classify_intent(msg) if use_llm else None
+            intents = [guessed] if guessed else ["other"]
+            source = "llm" if guessed else "none"
+    return {"intent": intents[0], "intents": intents, "source": source,
+            "date": ent.date.isoformat() if ent.date else None, "start": ent.start,
+            "end": ent.end, "field": ent.field, "duration": ent.duration,
+            "window": list(ent.window) if ent.window else None}
+
+
 # ---------------- entry point ----------------
 def handle(user_key: str, message: str, channel: str = "chat") -> list[dict]:
     message = (message or "").strip()

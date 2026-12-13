@@ -28,6 +28,23 @@ python -m venv .venv
 
 terminal กับเว็บใช้ฐานข้อมูลเดียวกัน (`data/booking.db`) จองใน terminal แล้วไปส่งสลิปที่ลิงก์ในเว็บได้เลย
 
+## วัดผล (eval)
+
+```powershell
+.venv\Scripts\python eval\run_eval.py          # กฎอย่างเดียว
+.venv\Scripts\python eval\run_eval.py --llm    # กฎ + LLM สำรอง (ต้องเปิด Ollama)
+```
+
+ชุดทดสอบ 104 ประโยคภาษาพูดไทย ([eval/dataset.jsonl](eval/dataset.jsonl)) และคำถามกฎ 32 ข้อ
+([eval/rag_questions.jsonl](eval/rag_questions.jsonl)) คำตอบที่ถูกเขียนตามความหมายที่คนพูดจริง
+ผล baseline อยู่ที่ [eval/results/](eval/results/)
+
+| ตัวชี้วัด | กฎอย่างเดียว | กฎ + LLM (qwen2.5:3b) |
+|---|---|---|
+| เจตนาถูก | 88.5% | 92.3% |
+| ถูกทุกช่อง | 78.8% | 82.7% |
+| ค้นกฎ hit@1 / hit@3 | 78.1% / 90.6% | 78.1% / 90.6% |
+
 ## ขั้นตอนการจอง
 
 1. **ถามในแชต / เลือกในเว็บ** — "พรุ่งนี้หลัง 2 ทุ่มว่างไหม", "จองสนาม 3 เสาร์นี้ 19:00-21:00 ชื่อบัส"
