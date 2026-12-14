@@ -5,7 +5,7 @@
 
 ## วิดีโอเดโม
 
-ไฟล์วิดีโอทดสอบอยู่ที่ **[demo/demo.mp4](demo/demo.mp4)** (1 นาที 36 วินาที) · รายละเอียดแต่ละช่วงดูที่ [demo/README.md](demo/README.md)
+ไฟล์วิดีโอทดสอบอยู่ที่ **[demo/demo.mp4](demo/demo.mp4)** (1 นาที 36 วินาที) — [ดาวน์โหลด](https://github.com/buzziezylovemelon/booking_football/raw/main/demo/demo.mp4) มาเปิดดู ภาพด้านล่างคือตัวอย่างแบบย่อ · รายละเอียดแต่ละช่วงดูที่ [demo/README.md](demo/README.md)
 
 [![ตัวอย่างวิดีโอเดโม](demo/preview.gif)](demo/demo.mp4)
 
