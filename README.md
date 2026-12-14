@@ -77,15 +77,23 @@ flowchart LR
 
 ## ติดตั้งและรัน
 
+ต้องมี Python 3.10 (ทดสอบกับ 3.10 บน Windows) และ [Ollama](https://ollama.com) ติดตั้งและเปิดอยู่
+
 ```powershell
 python -m venv .venv
+# ต้องลง typing-extensions ก่อน ไม่อย่างนั้นขั้นลง torch อาจล้ม (หา flit_core ไม่เจอ)
+.venv\Scripts\python -m pip install --upgrade pip typing-extensions
 .venv\Scripts\python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 .venv\Scripts\python -m pip install -r requirements.txt -r requirements-dev.txt
 # YOLOv8 (ทางเลือก): --no-deps เพื่อไม่ให้ลง opencv-python ซ้อนกับ opencv-python-headless
 .venv\Scripts\python -m pip install --no-deps ultralytics ultralytics-thop
 .venv\Scripts\python -m pip install pyyaml scipy psutil polars matplotlib requests
 ollama pull qwen2.5:3b
+# โหลดโมเดล embedding ล่วงหน้า (~470 MB ครั้งเดียว) ควรขึ้นว่า vector
+.venv\Scripts\python -c "from app import rag; rag.warmup(); print(rag.active_backend())"
 ```
+
+`pip check` จะเตือนว่า ultralytics ขาด `opencv-python` และ `nvidia-ml-py` — ตั้งใจไม่ลง ระบบใช้ `opencv-python-headless` แทน
 
 ```powershell
 .venv\Scripts\python -m uvicorn app.main:app --port 8000   # เว็บ
@@ -96,7 +104,7 @@ ollama pull qwen2.5:3b
 - ลูกค้า: http://localhost:8000 · แชต http://localhost:8000/chat (`?debug=1` ดูเส้นทาง/tool)
 - แอดมิน: http://localhost:8000/admin
 - ตั้งค่าใน `.env` ดูตัวอย่าง [.env.example](.env.example) (`AGENT_MODE`, `RAG_BACKEND`, `CAMERA_SOURCE` ฯลฯ)
-- กล้อง: ตั้ง `CAMERA_SOURCE` เป็นวิดีโอของคุณเอง สนาม `CAMERA_FIELD` จะใช้ YOLOv8 ตรวจจับคน สนามอื่นเป็นภาพจำลอง
+- กล้อง: ตั้ง `CAMERA_SOURCE` เป็นวิดีโอของคุณเอง สนาม `CAMERA_FIELD` จะใช้ YOLOv8 ตรวจจับคน สนามอื่นเป็นภาพจำลอง (ครั้งแรกจะดาวน์โหลด `yolov8n.pt` ~6 MB เอง)
 - หลังเปิดเครื่องใหม่ คำถามแรกอาจช้า (กำลังโหลดโมเดล) ถ้าเกินเวลาที่กำหนดระบบจะใช้บอตกฎตอบแทน
 
 ## โครงสร้าง

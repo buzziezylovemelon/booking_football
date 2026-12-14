@@ -1,4 +1,5 @@
 # PyTorch แบบ CPU ติดตั้งก่อน (เล็กกว่าแบบ GPU มาก):
+#   pip install --upgrade pip typing-extensions
 #   pip install torch --index-url https://download.pytorch.org/whl/cpu
 fastapi>=0.110
 uvicorn[standard]>=0.27
