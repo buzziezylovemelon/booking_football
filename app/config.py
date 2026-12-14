@@ -79,7 +79,8 @@ FIELDS = [(i, f"สนาม {i}", "หญ้าเทียม 7 คน") for i
 # บัญชีรับเงินของสนาม (mock)
 RECEIVER_NAME = "บจก. เดโม่ อารีน่า"
 RECEIVER_ACCOUNT = "123-4-56789-0"
-PROMPTPAY_ID = "0812345678"
+# เบอร์สมมติที่ไม่มีใครใช้ได้จริง: QR ในหน้าจ่ายเงินสแกนได้จริง ถ้าใส่เบอร์ที่มีคนใช้ เงินอาจไปหาคนแปลกหน้า
+PROMPTPAY_ID = "0000000000"
 
 for _d in (DATA_DIR, SLIP_DIR, CAMERA_DIR, DB_PATH.parent):
     _d.mkdir(parents=True, exist_ok=True)
