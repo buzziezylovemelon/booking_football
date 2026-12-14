@@ -3,6 +3,12 @@
 ระบบจองสนามฟุตบอลหญ้าเทียมที่ลูกค้าคุยกับบอตภาษาไทย (AI Agent) หรือจองบนเว็บ ส่งสลิปให้ระบบตรวจอัตโนมัติ
 แล้วแอดมินกดยืนยัน เป็นโปรเจกต์ทดลอง ข้อมูลสนาม ธนาคาร และบัญชีรับเงินเป็นข้อมูลสมมติ
 
+## วิดีโอเดโม
+
+ไฟล์วิดีโอทดสอบอยู่ที่ **[demo/demo.mp4](demo/demo.mp4)** (1 นาที 36 วินาที) · รายละเอียดแต่ละช่วงดูที่ [demo/README.md](demo/README.md)
+
+[![ตัวอย่างวิดีโอเดโม](demo/preview.gif)](demo/demo.mp4)
+
 **เทคโนโลยี:** Python · FastAPI · SQLite · LangChain / LangGraph · Ollama (qwen2.5:3b) · PyTorch ·
 sentence-transformers · ChromaDB (RAG) · YOLOv8 · OpenCV · pytest
 
@@ -120,6 +126,7 @@ ollama pull qwen2.5:3b
 | `app/camera.py`, `app/vision.py` | กล้องและ YOLOv8 |
 | `app/main.py`, `templates/`, `static/` | เว็บลูกค้าและแอดมิน |
 | `eval/`, `tests/` | ชุดวัดผลและเทสต์ |
+| `demo/` | วิดีโอเดโม (`demo.mp4`) และภาพตัวอย่าง |
 
 ## ข้อจำกัดและงานที่ยังไม่ทำ
 
