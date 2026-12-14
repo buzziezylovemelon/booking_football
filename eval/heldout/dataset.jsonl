@@ -1,0 +1,36 @@
+{"id": "h01", "text": "เสาร์หน้าสนามว่างกี่โมงบ้างครับ", "intent": "availability", "date": "2026-12-19", "tags": ["weekday_next"]}
+{"id": "h02", "text": "พรุ่งนี้มีที่ว่างช่วงค่ำไหม", "intent": "availability", "date": "2026-12-12", "window": [18, 24], "tags": ["window"]}
+{"id": "h03", "text": "วันอาทิตย์นี้ 9 โมงเช้าว่างมั้ย", "intent": "availability", "date": "2026-12-13", "start": 9, "tags": ["time_thai"]}
+{"id": "h04", "text": "18/12 สี่โมงเย็น สนาม 6 ว่างรึเปล่า", "intent": "availability", "date": "2026-12-18", "start": 16, "field": 6, "tags": ["date_absolute", "colloquial"]}
+{"id": "h05", "text": "อยากรู้ว่าวันพุธหน้าคิวเต็มยัง", "intent": "availability", "date": "2026-12-16", "tags": ["weekday_next"]}
+{"id": "h06", "text": "คืนพรุ่งนี้เหลือสนามไหนบ้าง", "intent": "availability", "date": "2026-12-12", "window": [18, 24], "tags": ["window"]}
+{"id": "h07", "text": "มะรืนช่วงสายว่างไหมครับ", "intent": "availability", "date": "2026-12-13", "tags": ["colloquial"]}
+{"id": "h08", "text": "อีกสองวันมีสนามว่างไหม", "intent": "availability", "date": "2026-12-13", "tags": ["colloquial"]}
+{"id": "h09", "text": "วันที่ 30 เดือนนี้ว่างไหม", "intent": "availability", "date": "2026-12-30", "tags": ["date_absolute"]}
+{"id": "h10", "text": "พรุ่งนี้ 1 ทุ่มถึง 2 ทุ่มมีสนามไหม", "intent": "availability", "date": "2026-12-12", "start": 19, "end": 20, "tags": ["time_thai"]}
+{"id": "h11", "text": "ขอจองคืนนี้สองทุ่มสนาม 4", "intent": "book", "date": "2026-12-11", "start": 20, "field": 4, "tags": ["thai_number"]}
+{"id": "h12", "text": "รบกวนจองเสาร์นี้บ่าย 4 โมงให้หน่อยครับ สนาม 2", "intent": "book", "date": "2026-12-12", "start": 16, "field": 2, "tags": ["weekday_this"]}
+{"id": "h13", "text": "อยากได้สนาม 5 พรุ่งนี้หกโมงเย็น สองชั่วโมง", "intent": "book", "date": "2026-12-12", "start": 18, "end": 20, "field": 5, "duration": 2, "tags": ["thai_number", "duration"]}
+{"id": "h14", "text": "เอาสนาม 3 นะ 25 ธันวา 3 ทุ่ม", "intent": "book", "date": "2026-12-25", "start": 21, "field": 3, "tags": ["colloquial"]}
+{"id": "h15", "text": "จองไว้ให้หน่อย จันทร์หน้า 5 โมงเย็น", "intent": "book", "date": "2026-12-14", "start": 17, "tags": ["weekday_next"]}
+{"id": "h16", "text": "ขอเช่าสนามพรุ่งนี้ 10 โมง ชั่วโมงนึง", "intent": "book", "date": "2026-12-12", "start": 10, "end": 11, "tags": ["colloquial", "duration"]}
+{"id": "h17", "text": "สนามนึงชั่วโมงเท่าไหร่ครับ", "intent": "price", "tags": ["price"]}
+{"id": "h18", "text": "ถ้าเตะ 4 ทุ่มถึงเที่ยงคืนจ่ายกี่บาท", "intent": "price", "start": 22, "end": 24, "tags": ["price"]}
+{"id": "h19", "text": "เตะตอนเช้าถูกกว่าไหม", "intent": "price", "window": [8, 12], "tags": ["price"]}
+{"id": "h20", "text": "รองเท้าแบบไหนใส่ได้บ้าง", "intent": "rules", "tags": ["rules"]}
+{"id": "h21", "text": "พาลูกไปนั่งดูได้ไหม มีที่นั่งหรือเปล่า", "intent": "rules", "tags": ["rules"]}
+{"id": "h22", "text": "ถ้ามาสายจะเป็นยังไง", "intent": "rules", "tags": ["rules"]}
+{"id": "h23", "text": "กินข้าวในสนามได้มั้ย", "intent": "rules", "tags": ["rules"]}
+{"id": "h24", "text": "โอนแล้วทำอะไรต่อ", "intent": "rules", "tags": ["rules"]}
+{"id": "h25", "text": "ถ้าไฟดับกลางเกมทำไง", "intent": "rules", "tags": ["rules"]}
+{"id": "h26", "text": "ฝั่งละกี่คน", "intent": "rules", "tags": ["rules"]}
+{"id": "h27", "text": "ดูให้หน่อยว่าสนาม 4 ว่างเตะอยู่ป่าว ตอนนี้", "intent": "camera", "field": 4, "tags": ["camera", "colloquial"]}
+{"id": "h28", "text": "อยากเห็นภาพสดสนาม 2", "intent": "camera", "field": 2, "tags": ["camera"]}
+{"id": "h29", "text": "สนาม 5 มีใครเล่นอยู่รึยัง", "intent": "camera", "field": 5, "tags": ["camera"]}
+{"id": "h30", "text": "การจองของฉันไปถึงไหนแล้ว", "intent": "status", "tags": ["status"]}
+{"id": "h31", "text": "ส่งสลิปไปแล้ว ได้คิวยังครับ", "intent": "status", "tags": ["status"]}
+{"id": "h32", "text": "ขอดูรายการที่จองไว้", "intent": "status", "tags": ["status"]}
+{"id": "h33", "text": "ขอยกเลิกก่อนนะ ไม่จองละ", "intent": "cancel", "tags": ["cancel"]}
+{"id": "h34", "text": "ดีจ้า", "intent": "greeting", "tags": ["greeting", "colloquial"]}
+{"id": "h35", "text": "บอลเมื่อคืนใครชนะ", "intent": "other", "tags": ["other"]}
+{"id": "h36", "text": "ช่วยแต่งกลอนให้หน่อย", "intent": "other", "tags": ["other"]}

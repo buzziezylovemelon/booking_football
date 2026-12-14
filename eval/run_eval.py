@@ -364,6 +364,7 @@ def main() -> None:
     ap.add_argument("--save", metavar="NAME", help="บันทึกผลที่ eval/results/NAME.json และ .md")
     ap.add_argument("--agent", action="store_true",
                     help="วัด Agent: เลือก tool บน dataset + คำตอบเรื่องกฎ (ต้องเปิด Ollama)")
+    ap.add_argument("--set", default="", help="โฟลเดอร์ย่อยของ eval/ ที่เก็บชุดทดสอบอื่น เช่น heldout")
     ap.add_argument("--rag", default="ngram,vector",
                     help="แบบการค้นกฎที่จะวัด คั่นด้วยจุลภาค (ngram, vector)")
     args = ap.parse_args()
@@ -390,8 +391,10 @@ def main() -> None:
         from app.db import init_db
         init_db(seed=False)
 
-    u = eval_understanding(load_jsonl(EVAL_DIR / "dataset.jsonl"), use_llm=args.llm)
-    qs = load_jsonl(EVAL_DIR / "rag_questions.jsonl")
+    data_dir = EVAL_DIR / args.set if args.set else EVAL_DIR
+    items = load_jsonl(data_dir / "dataset.jsonl")
+    u = eval_understanding(items, use_llm=args.llm)
+    qs = load_jsonl(data_dir / "rag_questions.jsonl")
     rags = {b: eval_rag(qs, backend=b) for b in args.rag.split(",") if b}
     try:
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
@@ -406,7 +409,6 @@ def main() -> None:
     md = report_md(name, meta, u, rags)
     extra = {}
     if args.agent:
-        items = load_jsonl(EVAL_DIR / "dataset.jsonl")
         print("วัด Agent (ประโยคละ 1 ครั้งเรียก LLM) ...")
         routes = eval_agent_routes(items)
         base = {}
@@ -415,13 +417,20 @@ def main() -> None:
             p = row["predicted"]
             cur_rows.append({"id": item["id"], **score_route(item, GROUP.get(p["intent"],
                                                                              p["intent"]), p)})
-        for label, fname in (("กฎ (ขั้น 1)", "baseline_rules.json"),
-                             ("กฎ+LLM (ขั้น 1)", "baseline_llm.json")):
+        if args.set:     # ชุดใหม่ไม่มีผลเก่าให้เทียบ -> รันกฎ+LLM สดบนชุดนี้
+            llm_u = eval_understanding(items, use_llm=True)
+            base["กฎ+LLM"] = summarize_routes([
+                {"id": r["id"], **score_route(it, GROUP.get(r["predicted"]["intent"],
+                                                            r["predicted"]["intent"]),
+                                              r["predicted"])}
+                for it, r in zip(items, llm_u["rows"])])
+        for label, fname in (() if args.set else (("กฎ (ขั้น 1)", "baseline_rules.json"),
+                             ("กฎ+LLM (ขั้น 1)", "baseline_llm.json"))):
             f = EVAL_DIR / "results" / fname
             if f.exists():
                 base[label] = baseline_routes(f, items)
         base["กฎ (ตอนนี้)"] = summarize_routes(cur_rows)
-        answers = eval_answers(load_jsonl(EVAL_DIR / "answer_questions.jsonl"))
+        answers = eval_answers(load_jsonl(data_dir / "answer_questions.jsonl"))
         md += agent_md(routes, base, answers)
         meta["mode"] += f" + agent ({OLLAMA_MODEL})"
         extra = {"agent_routes": routes, "baseline_routes": base, "answers": answers}
