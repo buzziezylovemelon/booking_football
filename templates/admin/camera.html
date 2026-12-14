@@ -2,7 +2,10 @@
 {% block title %}กล้องสนาม{% endblock %}
 {% block heading %}กล้องสนาม{% endblock %}
 {% block content %}
-<div class="note info mb-2">{{ icon('video', 'sm') }}<span>ภาพจำลอง อัปเดตทุก 15 วินาที · พร้อมเปลี่ยนเป็นกล้องจริง + YOLOv8 นับคน (app/camera.py)</span></div>
+{% set real = snaps | selectattr('source', 'equalto', 'yolo') | list %}
+<div class="note info mb-2">{{ icon('video', 'sm') }}<span>อัปเดตทุก 15 วินาที ·
+  {% if real %}{{ real | map(attribute='field_name') | join(', ') }} ใช้วิดีโอตัวอย่าง + YOLOv8 ตรวจจับคน (ไม่ใช่กล้องสด) สนามอื่นเป็นภาพจำลอง
+  {% else %}ภาพจำลองทุกสนาม (ตั้ง CAMERA_SOURCE ใน .env เพื่อใช้ YOLOv8 กับวิดีโอ){% endif %}</span></div>
 <div class="cam-grid">
   {% for s in snaps %}
   <div class="card tight">

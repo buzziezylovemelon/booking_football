@@ -48,6 +48,8 @@ EMBED_MODEL = os.getenv("EMBED_MODEL", "intfloat/multilingual-e5-small")
 # ---- กล้อง / ตรวจจับคน (YOLOv8) ----
 # CAMERA_SOURCE = ไฟล์วิดีโอตัวอย่าง (หรือ URL ของสตรีม) ของกล้องสนามหนึ่งตัว ว่าง = ใช้ภาพจำลองทุกสนาม
 CAMERA_SOURCE = os.getenv("CAMERA_SOURCE", "")
+if CAMERA_SOURCE and "://" not in CAMERA_SOURCE and not Path(CAMERA_SOURCE).is_absolute():
+    CAMERA_SOURCE = str(BASE_DIR / CAMERA_SOURCE)          # path สัมพัทธ์ = นับจากโฟลเดอร์โปรเจกต์
 CAMERA_FIELD = int(os.getenv("CAMERA_FIELD", "1"))        # วิดีโอนี้คือกล้องของสนามไหน
 YOLO_MODEL = os.getenv("YOLO_MODEL", "yolov8n.pt")         # ชื่อไฟล์ใน data/models/ หรือ path เต็ม
 YOLO_CONF = float(os.getenv("YOLO_CONF", "0.25"))
